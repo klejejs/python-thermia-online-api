@@ -4,7 +4,7 @@ import logging
 import sys
 from ..utils.utils import pretty_json_string_except
 
-from typing import TYPE_CHECKING, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 from ThermiaOnlineAPI.const import (
     REG_BRINE_IN,
@@ -73,9 +73,10 @@ class ThermiaHeatPump:
         self.__group_operational_time = None
         self.__group_operational_operation = None
         self.__group_operational_operation_read_only = None
-        self.__group_hot_water: Dict[str, Optional[int]] = {
+        self.__group_hot_water: Dict[str, Any] = {
             "hot_water_switch": None,
             "hot_water_boost_switch": None,
+            "hot_water_mode": None,
         }
 
         self.__alarms = None
@@ -198,6 +199,25 @@ class ThermiaHeatPump:
         self.__group_hot_water["hot_water_boost_switch"] = (
             state  # update local state before refetching data
         )
+        self.update_data()
+
+    def set_hot_water_mode(self, mode: str):
+        self._LOGGER.info("Setting hot water mode to " + str(mode))
+
+        hot_water_mode = self.__group_hot_water["hot_water_mode"]
+        available_modes = get_dict_value_or_default(hot_water_mode, "available", {})
+        mode_value = next(
+            (value for value, name in available_modes.items() if name == mode), None
+        )
+
+        if mode_value is None:
+            self._LOGGER.error("Hot water mode not available")
+            return
+
+        self.__api_interface.set_register_value(
+            self, hot_water_mode["registerId"], mode_value
+        )
+        hot_water_mode["current"] = mode  # update local state before refetching data
         self.update_data()
 
     def get_all_available_register_groups(self):
@@ -845,6 +865,20 @@ class ThermiaHeatPump:
     @property
     def hot_water_boost_switch_state(self) -> Optional[int]:
         return self.__group_hot_water["hot_water_boost_switch"]
+
+    @property
+    def hot_water_mode(self) -> Optional[str]:
+        return get_dict_value_or_none(
+            self.__group_hot_water["hot_water_mode"], "current"
+        )
+
+    @property
+    def available_hot_water_modes(self) -> List[str]:
+        return list(
+            get_dict_value_or_default(
+                self.__group_hot_water["hot_water_mode"], "available", {}
+            ).values()
+        )
 
     ###########################################################################
     # Alarm data
