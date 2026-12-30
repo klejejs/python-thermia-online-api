@@ -10,6 +10,7 @@ from ..api.ThermiaAPI import (
     AZURE_AUTH_CONFIRM_URL,
     AZURE_AUTH_GET_TOKEN_URL,
     AZURE_SELF_ASSERTED_URL,
+    DEFAULT_REQUEST_TIMEOUT,
 )
 from ..const import THERMIA_CONFIG_URL
 from ..model.HeatPump import ThermiaHeatPump
@@ -83,15 +84,17 @@ def __mock_data_requests(requests_mock, test_data_file: str):
         json=[],
     )
 
+    return test_data
+
 
 def setup_thermia(requests_mock, test_data_file: str):
     __mock_auth_requests(requests_mock)
-    __mock_data_requests(requests_mock, test_data_file)
+    test_data = __mock_data_requests(requests_mock, test_data_file)
 
     thermia = Thermia("username", "password")
     assert thermia.connected == True
 
-    return thermia, thermia.heat_pumps[0]
+    return thermia, thermia.heat_pumps[0], test_data
 
 
 def setup_thermia_and_perform_basic_tests(
@@ -107,7 +110,7 @@ def setup_thermia_and_perform_basic_tests(
     expected_pool_temperature_setpoint: float | None = None,
     expected_is_pool_active: bool | None = None,
 ) -> ThermiaHeatPump:
-    _, heat_pump = setup_thermia(requests_mock, test_data_file)
+    _, heat_pump, test_data = setup_thermia(requests_mock, test_data_file)
 
     assert (
         heat_pump.model == expected_model
@@ -146,5 +149,20 @@ def setup_thermia_and_perform_basic_tests(
     assert (
         heat_pump.is_pool_active == expected_is_pool_active
     ), f"Is pool active - expected: {expected_is_pool_active}, got: {heat_pump.is_pool_active}"
+
+    expected_last_online = test_data["info"].get("lastOnline")
+    assert (
+        heat_pump.last_online == expected_last_online
+    ), f"Last online - expected: {expected_last_online}, got: {heat_pump.last_online}"
+
+    expected_last_online_utc = test_data["device_data"].get("lastOnline")
+    assert (
+        heat_pump.last_online_utc == expected_last_online_utc
+    ), f"Last online UTC - expected: {expected_last_online_utc}, got: {heat_pump.last_online_utc}"
+
+    request_timeouts = [request.timeout for request in requests_mock.request_history]
+    assert all(
+        timeout == DEFAULT_REQUEST_TIMEOUT for timeout in request_timeouts
+    ), f"Request timeouts - expected: {DEFAULT_REQUEST_TIMEOUT}, got: {request_timeouts}"
 
     return heat_pump

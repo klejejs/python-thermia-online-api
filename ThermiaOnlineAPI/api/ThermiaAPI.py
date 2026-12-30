@@ -16,6 +16,7 @@ from ThermiaOnlineAPI.const import (
     REG_GROUP_POOL,
     REG_GROUP_TEMPERATURES,
     REG_HOT_WATER_STATUS,
+    REG_HOT_WATER_BOOST,
     REG__HOT_WATER_BOOST,
     REG_OPERATIONMODE,
     THERMIA_CONFIG_URL,
@@ -49,6 +50,17 @@ azure_auth_request_headers = {
 # Fix for multiple operation modes with the same value
 REG_OPERATIONMODE_SKIP_VALUES = ["REG_VALUE_OPERATION_MODE_SERVICE"]
 
+# Default (connect, read) timeout in seconds for every request
+DEFAULT_REQUEST_TIMEOUT = (10, 30)
+
+
+class ThermiaSession(requests.Session):
+    """Session that applies a default timeout to every request."""
+
+    def request(self, *args, **kwargs):
+        kwargs.setdefault("timeout", DEFAULT_REQUEST_TIMEOUT)
+        return super().request(*args, **kwargs)
+
 
 class ThermiaAPI:
     def __init__(self, email, password):
@@ -66,9 +78,9 @@ class ThermiaAPI:
             "Access-Control-Allow-Origin": "*",
         }
 
-        self.__session = requests.Session()
+        self.__session = ThermiaSession()
         retry = Retry(
-            total=20, backoff_factor=0.1, status_forcelist=[500, 502, 503, 504]
+            total=5, backoff_factor=0.1, status_forcelist=[500, 502, 503, 504]
         )
         adapter = HTTPAdapter(max_retries=retry)
         self.__session.mount("https://", adapter)
@@ -177,9 +189,14 @@ class ThermiaAPI:
             )
             return None
 
-        return utils.get_response_json_or_log_and_raise_exception(
+        data = utils.get_response_json_or_log_and_raise_exception(
             request, "Error in getting device's alarms."
         )
+
+        if isinstance(data, dict):
+            return data.get("items") or []
+
+        return data
 
     def get_historical_data_registers(self, device_id: str):
         self.__check_token_validity()
@@ -377,9 +394,15 @@ class ThermiaAPI:
         )
         hot_water_boost_switch_data = (
             self.__get_switch_register_index_and_value_from_group_by_register_name(
-                register_data, REG__HOT_WATER_BOOST
+                register_data, REG_HOT_WATER_BOOST
             )
         )
+        if hot_water_boost_switch_data["registerId"] is None:
+            hot_water_boost_switch_data = (
+                self.__get_switch_register_index_and_value_from_group_by_register_name(
+                    register_data, REG__HOT_WATER_BOOST
+                )
+            )
 
         device.set_register_index_hot_water_switch(hot_water_switch_data["registerId"])
 
@@ -516,9 +539,17 @@ class ThermiaAPI:
             "clientUuid": "api-client-uuid",
         }
 
-        request = self.__session.post(
-            url, headers=self.__default_request_headers, json=body
-        )
+        try:
+            request = self.__session.post(
+                url, headers=self.__default_request_headers, json=body
+            )
+        except requests.exceptions.RequestException as exc:
+            _LOGGER.error(
+                "Error setting register %s value: %s", register_index, exc
+            )
+            raise NetworkException(
+                f"Error setting register {register_index} value: {exc}"
+            ) from exc
 
         status = request.status_code
         if status != 200:
@@ -529,6 +560,10 @@ class ThermiaAPI:
                 + str(status)
                 + ", Response: "
                 + request.text
+            )
+            raise NetworkException(
+                f"Error setting register {register_index} value. Status: {status}",
+                status,
             )
 
     def __fetch_configuration(self):
