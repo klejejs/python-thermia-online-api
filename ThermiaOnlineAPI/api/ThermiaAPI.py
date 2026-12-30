@@ -696,17 +696,25 @@ class ThermiaAPI:
                 params=request_self_asserted__query_params,
             )
 
-            if (
-                request_self_asserted.status_code != 200
-                or '{"status":"400"' in request_self_asserted.text
-            ):  # authentication failed
+            if '{"status":"400"' in request_self_asserted.text:
                 _LOGGER.error(
-                    "Error in API authencation. Wrong credentials "
-                    + str(request_self_asserted.text)
+                    "Error in API authentication. Wrong credentials "
+                    + request_self_asserted.text
+                )
+                raise AuthenticationException(
+                    "Error in API authentication. Wrong credentials",
+                    request_self_asserted.text,
+                )
+
+            if request_self_asserted.status_code != 200:
+                _LOGGER.error(
+                    "Error in API authentication. Status: "
+                    + str(request_self_asserted.status_code)
+                    + ", Response: "
+                    + request_self_asserted.text
                 )
                 raise NetworkException(
-                    "Error in API authencation. Wrong credentials",
-                    request_self_asserted.text,
+                    "Error in API authentication.", request_self_asserted.status_code
                 )
 
             request_confirmed__cookies = request_self_asserted.cookies
@@ -752,7 +760,9 @@ class ThermiaAPI:
                     + request_token.text
                 )
                 _LOGGER.error(error_text)
-                raise AuthenticationException(error_text)
+                if request_token.status_code >= 500:
+                    raise NetworkException(error_text, request_token.status_code)
+                raise AuthenticationException(error_text, request_token.status_code)
 
             request_token_text = request_token.text
 
