@@ -29,6 +29,7 @@ def mock_heat_pump_requests(requests_mock, device_id, data):
         "REG_GROUP_OPERATIONAL_TIME",
         "REG_GROUP_OPERATIONAL_OPERATION",
         "REG_GROUP_HOT_WATER",
+        "REG_GROUP_POOL",
     ]:
         requests_mock.get(
             f"{registers_url}/Groups/{group}", json=data["groups"].get(group, [])
