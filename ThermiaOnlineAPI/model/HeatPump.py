@@ -80,7 +80,7 @@ class ThermiaHeatPump:
         self.__alarms = None
         self.__historical_data_registers_map = None
 
-        self.__register_indexes = DEFAULT_REGISTER_INDEXES
+        self.__register_indexes = DEFAULT_REGISTER_INDEXES.copy()
 
         # Precalculated data so it does not have to be updated
 
