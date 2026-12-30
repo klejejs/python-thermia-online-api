@@ -6,7 +6,7 @@ from requests.adapters import HTTPAdapter, Retry
 from requests import cookies
 import json
 import hashlib
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 from ThermiaOnlineAPI.const import (
     REG_GROUP_HOT_WATER,
@@ -383,7 +383,27 @@ class ThermiaAPI:
             "registerValue": int(register_value),
         }
 
-    def get_group_hot_water(self, device: ThermiaHeatPump) -> Dict[str, Optional[int]]:
+    def __get_hot_water_mode_from_group(self, register_group: list) -> Optional[Dict]:
+        data = [d for d in register_group if d["registerName"] == REG_OPERATIONMODE]
+
+        if len(data) != 1 or data[0].get("registerValue") is None:
+            # Hot water mode not supported
+            return None
+
+        # Hidden options reuse the values of the visible ones
+        available_modes = {
+            option["value"]: option["name"].replace("REG_VALUE_MODE_", "").upper()
+            for option in data[0].get("valueNames") or []
+            if option.get("visible")
+        }
+
+        return {
+            "registerId": data[0]["registerId"],
+            "current": available_modes.get(int(data[0]["registerValue"])),
+            "available": available_modes,
+        }
+
+    def get_group_hot_water(self, device: ThermiaHeatPump) -> Dict[str, Any]:
         register_data: list = self.__get_register_group(device.id, REG_GROUP_HOT_WATER)
 
         hot_water_switch_data = (
@@ -412,6 +432,7 @@ class ThermiaAPI:
         return {
             "hot_water_switch": hot_water_switch_data["registerValue"],
             "hot_water_boost_switch": hot_water_boost_switch_data["registerValue"],
+            "hot_water_mode": self.__get_hot_water_mode_from_group(register_data),
         }
 
     def set_temperature(self, device: ThermiaHeatPump, temperature):

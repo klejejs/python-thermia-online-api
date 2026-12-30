@@ -42,6 +42,10 @@ def test_hot_water_boost_register_name_aliases(monkeypatch, register_name):
     heat_pump = HeatPump()
     state = api.get_group_hot_water(heat_pump)
 
-    assert state == {"hot_water_switch": 1, "hot_water_boost_switch": 1}
+    assert state == {
+        "hot_water_switch": 1,
+        "hot_water_boost_switch": 1,
+        "hot_water_mode": None,
+    }
     assert heat_pump.hot_water_switch_register_index == 115521
     assert heat_pump.hot_water_boost_register_index == 115537
