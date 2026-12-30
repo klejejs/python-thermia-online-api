@@ -297,6 +297,16 @@ class ThermiaHeatPump:
             self.__group_temperatures, register_name
         )
 
+    def __get_first_available_temperature(self, *register_names: str):
+        for register_name in register_names:
+            temperature = get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(register_name), "value"
+            )
+            if temperature is not None:
+                return temperature
+
+        return None
+
     def __get_operational_time_data_by_register_name(
         self, register_name: str  # OPERATIONAL_TIME_REGISTERS
     ):
@@ -598,32 +608,16 @@ class ThermiaHeatPump:
 
     @property
     def supply_line_temperature(self):
-        return get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_SUPPLY_LINE), "value"
-        ) or get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_OPER_DATA_SUPPLY_MA_SA),
-            "value",
+        return self.__get_first_available_temperature(
+            REG_SUPPLY_LINE, REG_OPER_DATA_SUPPLY_MA_SA
         )
 
     @property
     def desired_supply_line_temperature(self):
-        return (
-            get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(REG_DESIRED_SUPPLY_LINE),
-                "value",
-            )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(
-                    REG_DESIRED_SUPPLY_LINE_TEMP
-                ),
-                "value",
-            )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(
-                    REG_DESIRED_SYS_SUPPLY_LINE_TEMP
-                ),
-                "value",
-            )
+        return self.__get_first_available_temperature(
+            REG_DESIRED_SUPPLY_LINE,
+            REG_DESIRED_SUPPLY_LINE_TEMP,
+            REG_DESIRED_SYS_SUPPLY_LINE_TEMP,
         )
 
     @property
@@ -635,18 +629,9 @@ class ThermiaHeatPump:
 
     @property
     def return_line_temperature(self):
-        for register_name in (
-            REG_RETURN_LINE,
-            REG_OPER_DATA_RETURN,
-            REG_OPER_DATA_RETURN_MA_SA,
-        ):
-            temperature = get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(register_name), "value"
-            )
-            if temperature is not None:
-                return temperature
-
-        return None
+        return self.__get_first_available_temperature(
+            REG_RETURN_LINE, REG_OPER_DATA_RETURN, REG_OPER_DATA_RETURN_MA_SA
+        )
 
     @property
     def brine_out_temperature(self):
