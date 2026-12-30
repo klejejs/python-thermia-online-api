@@ -6,7 +6,7 @@ from requests.adapters import HTTPAdapter, Retry
 from requests import cookies
 import json
 import hashlib
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 from ThermiaOnlineAPI.const import (
     REG_GROUP_HOT_WATER,
@@ -384,7 +384,27 @@ class ThermiaAPI:
             "registerValue": int(register_value),
         }
 
-    def get_group_hot_water(self, device: ThermiaHeatPump) -> Dict[str, Optional[int]]:
+    def __get_hot_water_mode_from_group(self, register_group: list) -> Optional[Dict]:
+        data = [d for d in register_group if d["registerName"] == REG_OPERATIONMODE]
+
+        if len(data) != 1 or data[0].get("registerValue") is None:
+            # Hot water mode not supported
+            return None
+
+        # Hidden options reuse the values of the visible ones
+        available_modes = {
+            option["value"]: option["name"].replace("REG_VALUE_MODE_", "").upper()
+            for option in data[0].get("valueNames") or []
+            if option.get("visible")
+        }
+
+        return {
+            "registerId": data[0]["registerId"],
+            "current": available_modes.get(int(data[0]["registerValue"])),
+            "available": available_modes,
+        }
+
+    def get_group_hot_water(self, device: ThermiaHeatPump) -> Dict[str, Any]:
         register_data: list = self.__get_register_group(device.id, REG_GROUP_HOT_WATER)
 
         hot_water_switch_data = (
@@ -413,6 +433,7 @@ class ThermiaAPI:
         return {
             "hot_water_switch": hot_water_switch_data["registerValue"],
             "hot_water_boost_switch": hot_water_boost_switch_data["registerValue"],
+            "hot_water_mode": self.__get_hot_water_mode_from_group(register_data),
         }
 
     def get_group_pool(self, device_id: str):
@@ -700,17 +721,25 @@ class ThermiaAPI:
                 params=request_self_asserted__query_params,
             )
 
-            if (
-                request_self_asserted.status_code != 200
-                or '{"status":"400"' in request_self_asserted.text
-            ):  # authentication failed
+            if '{"status":"400"' in request_self_asserted.text:
                 _LOGGER.error(
-                    "Error in API authencation. Wrong credentials "
-                    + str(request_self_asserted.text)
+                    "Error in API authentication. Wrong credentials "
+                    + request_self_asserted.text
+                )
+                raise AuthenticationException(
+                    "Error in API authentication. Wrong credentials",
+                    request_self_asserted.text,
+                )
+
+            if request_self_asserted.status_code != 200:
+                _LOGGER.error(
+                    "Error in API authentication. Status: "
+                    + str(request_self_asserted.status_code)
+                    + ", Response: "
+                    + request_self_asserted.text
                 )
                 raise NetworkException(
-                    "Error in API authencation. Wrong credentials",
-                    request_self_asserted.text,
+                    "Error in API authentication.", request_self_asserted.status_code
                 )
 
             request_confirmed__cookies = request_self_asserted.cookies
@@ -756,7 +785,9 @@ class ThermiaAPI:
                     + request_token.text
                 )
                 _LOGGER.error(error_text)
-                raise AuthenticationException(error_text)
+                if request_token.status_code in (400, 401):
+                    raise AuthenticationException(error_text, request_token.status_code)
+                raise NetworkException(error_text, request_token.status_code)
 
             request_token_text = request_token.text
 

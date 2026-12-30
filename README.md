@@ -85,6 +85,8 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | Hot Water data | |
 | `hot_water_switch_state` | Int value indicating the Heat Pump hot water switch state (0 or 1) or None if not available |
 | `hot_water_boost_switch_state` | Int value indicating the Heat Pump hot water boost switch state (0 or 1) or None if not available |
+| `hot_water_mode` | Current hot water mode of the Heat Pump or None if not available |
+| `available_hot_water_modes` | List of available hot water modes for the Heat Pump |
 | --- | --- |
 | Pool data | |
 | `pool_temperature` | Measured pool temperature in Celsius |
@@ -109,6 +111,7 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `set_operation_mode()` | Set the operation mode for the Heat Pump |
 | `set_hot_water_switch_state()` | Set the hot water switch state to 0 (off) or 1 (on) for the Heat Pump |
 | `set_hot_water_boost_switch_state()` | Set the hot water boost switch state to 0 (off) or 1 (on) for the Heat Pump |
+| `set_hot_water_mode()` | Set the hot water mode for the Heat Pump to one of `available_hot_water_modes` |
 | `set_pool_temperature()` | Set the target pool temperature in Celsius for the Heat Pump |
 | --- | --- |
 | Fetch historical data | |

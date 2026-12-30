@@ -38,12 +38,9 @@ def pretty_json_string(json_object) -> str:
 
 
 def pretty_json_string_except(json_object, except_keys=[]) -> str:
-    if json_object is None:
-        return
-
-    json_object_copy = json_object.copy()
+    json_object_copy = None if json_object is None else json_object.copy()
     for key in except_keys:
-        if key in json_object_copy:
+        if json_object_copy is not None and key in json_object_copy:
             del json_object_copy[key]
 
     pretty_json_str = pretty_json_string(json_object_copy)

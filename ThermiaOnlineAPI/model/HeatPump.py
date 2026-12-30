@@ -4,7 +4,7 @@ import logging
 import sys
 from ..utils.utils import pretty_json_string_except
 
-from typing import TYPE_CHECKING, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 from ThermiaOnlineAPI.const import (
     REG_ACTIVATE_POOL,
@@ -76,9 +76,10 @@ class ThermiaHeatPump:
         self.__group_operational_time = None
         self.__group_operational_operation = None
         self.__group_operational_operation_read_only = None
-        self.__group_hot_water: Dict[str, Optional[int]] = {
+        self.__group_hot_water: Dict[str, Any] = {
             "hot_water_switch": None,
             "hot_water_boost_switch": None,
+            "hot_water_mode": None,
         }
         self.__group_pool = None
 
@@ -205,6 +206,25 @@ class ThermiaHeatPump:
         )
         self.update_data()
 
+    def set_hot_water_mode(self, mode: str):
+        self._LOGGER.info("Setting hot water mode to " + str(mode))
+
+        hot_water_mode = self.__group_hot_water["hot_water_mode"]
+        available_modes = get_dict_value_or_default(hot_water_mode, "available", {})
+        mode_value = next(
+            (value for value, name in available_modes.items() if name == mode), None
+        )
+
+        if mode_value is None:
+            self._LOGGER.error("Hot water mode not available")
+            return
+
+        self.__api_interface.set_register_value(
+            self, hot_water_mode["registerId"], mode_value
+        )
+        hot_water_mode["current"] = mode  # update local state before refetching data
+        self.update_data()
+
     def set_pool_temperature(self, temperature: int):
         self._LOGGER.info("Setting pool temperature to " + str(temperature))
         self.set_register_data_by_register_group_and_name(
@@ -307,6 +327,16 @@ class ThermiaHeatPump:
         return self.__get_data_from_group_by_register_name(
             self.__group_temperatures, register_name
         )
+
+    def __get_first_available_temperature(self, *register_names: str):
+        for register_name in register_names:
+            temperature = get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(register_name), "value"
+            )
+            if temperature is not None:
+                return temperature
+
+        return None
 
     def __get_operational_time_data_by_register_name(
         self, register_name: str  # OPERATIONAL_TIME_REGISTERS
@@ -617,32 +647,16 @@ class ThermiaHeatPump:
 
     @property
     def supply_line_temperature(self):
-        return get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_SUPPLY_LINE), "value"
-        ) or get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_OPER_DATA_SUPPLY_MA_SA),
-            "value",
+        return self.__get_first_available_temperature(
+            REG_SUPPLY_LINE, REG_OPER_DATA_SUPPLY_MA_SA
         )
 
     @property
     def desired_supply_line_temperature(self):
-        return (
-            get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(REG_DESIRED_SUPPLY_LINE),
-                "value",
-            )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(
-                    REG_DESIRED_SUPPLY_LINE_TEMP
-                ),
-                "value",
-            )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(
-                    REG_DESIRED_SYS_SUPPLY_LINE_TEMP
-                ),
-                "value",
-            )
+        return self.__get_first_available_temperature(
+            REG_DESIRED_SUPPLY_LINE,
+            REG_DESIRED_SUPPLY_LINE_TEMP,
+            REG_DESIRED_SYS_SUPPLY_LINE_TEMP,
         )
 
     @property
@@ -654,18 +668,9 @@ class ThermiaHeatPump:
 
     @property
     def return_line_temperature(self):
-        for register_name in (
-            REG_RETURN_LINE,
-            REG_OPER_DATA_RETURN,
-            REG_OPER_DATA_RETURN_MA_SA,
-        ):
-            temperature = get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(register_name), "value"
-            )
-            if temperature is not None:
-                return temperature
-
-        return None
+        return self.__get_first_available_temperature(
+            REG_RETURN_LINE, REG_OPER_DATA_RETURN, REG_OPER_DATA_RETURN_MA_SA
+        )
 
     @property
     def brine_out_temperature(self):
@@ -877,6 +882,20 @@ class ThermiaHeatPump:
     @property
     def hot_water_boost_switch_state(self) -> Optional[int]:
         return self.__group_hot_water["hot_water_boost_switch"]
+
+    @property
+    def hot_water_mode(self) -> Optional[str]:
+        return get_dict_value_or_none(
+            self.__group_hot_water["hot_water_mode"], "current"
+        )
+
+    @property
+    def available_hot_water_modes(self) -> List[str]:
+        return list(
+            get_dict_value_or_default(
+                self.__group_hot_water["hot_water_mode"], "available", {}
+            ).values()
+        )
 
     ###########################################################################
     # Alarm data
