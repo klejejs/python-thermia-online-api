@@ -1,4 +1,12 @@
-from .setup import setup_thermia_and_perform_basic_tests
+import pytest
+
+from .. import Thermia
+from .setup import (
+    THERMIA_TEST_URL,
+    __mock_auth_requests,
+    __mock_data_requests,
+    setup_thermia_and_perform_basic_tests,
+)
 from .utils import match_lists_in_any_order
 
 
@@ -71,7 +79,7 @@ def test_diplomat_duo_921_heating(requests_mock):
 
 
 def test_itec_iq(requests_mock):
-    setup_thermia_and_perform_basic_tests(
+    heat_pump = setup_thermia_and_perform_basic_tests(
         requests_mock,
         "iTec_IQ.txt",
         expected_model="iTec",
@@ -95,6 +103,8 @@ def test_itec_iq(requests_mock):
         expected_available_power_statuses=[],
         expected_operational_status_pid_value=50,
     )
+
+    assert heat_pump.return_line_temperature == 24.0
 
 
 def test_ncp_1024(requests_mock):
@@ -175,7 +185,7 @@ def test_ncp_1029(requests_mock):
 
 
 def test_atec_dhp_aq(requests_mock):
-    setup_thermia_and_perform_basic_tests(
+    heat_pump = setup_thermia_and_perform_basic_tests(
         requests_mock,
         "ATEC_DHP_AQ.txt",
         expected_model="ATEC",
@@ -198,3 +208,27 @@ def test_atec_dhp_aq(requests_mock):
         ],
         expected_available_power_statuses=[],
     )
+
+    assert heat_pump.return_line_temperature == 29.0
+
+
+@pytest.mark.parametrize(
+    "register_name",
+    ["REG_RETURN_LINE", "REG_OPER_DATA_RETURN", "REG_OPER_DATA_RETURN_MA_SA"],
+)
+def test_return_line_temperature_can_be_zero(requests_mock, register_name):
+    __mock_auth_requests(requests_mock)
+    test_data = __mock_data_requests(requests_mock, "ATEC_DHP_AQ.txt")
+    register = {
+        **test_data["groups"]["REG_GROUP_TEMPERATURES"][0],
+        "registerName": register_name,
+        "registerValue": 0.0,
+    }
+    requests_mock.get(
+        f"{THERMIA_TEST_URL}/api/v1/Registers/Installations/test-id/Groups/REG_GROUP_TEMPERATURES",
+        json=[register],
+    )
+
+    heat_pump = Thermia("username", "password").heat_pumps[0]
+
+    assert heat_pump.return_line_temperature == 0.0

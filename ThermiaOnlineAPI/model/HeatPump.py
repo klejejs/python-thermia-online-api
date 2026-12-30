@@ -22,6 +22,7 @@ from ThermiaOnlineAPI.const import (
     REG_OPERATIONAL_STATUS_PRIO1,
     REG_OPERATIONAL_STATUS_PRIORITY_BITMASK,
     REG_OPER_DATA_RETURN,
+    REG_OPER_DATA_RETURN_MA_SA,
     REG_OPER_DATA_SUPPLY_MA_SA,
     REG_OPER_TIME_COMPRESSOR,
     REG_OPER_TIME_HEATING,
@@ -84,7 +85,7 @@ class ThermiaHeatPump:
         self.__alarms = None
         self.__historical_data_registers_map = None
 
-        self.__register_indexes = DEFAULT_REGISTER_INDEXES
+        self.__register_indexes = DEFAULT_REGISTER_INDEXES.copy()
 
         # Precalculated data so it does not have to be updated
 
@@ -653,11 +654,18 @@ class ThermiaHeatPump:
 
     @property
     def return_line_temperature(self):
-        return get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_RETURN_LINE), "value"
-        ) or get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_OPER_DATA_RETURN), "value"
-        )
+        for register_name in (
+            REG_RETURN_LINE,
+            REG_OPER_DATA_RETURN,
+            REG_OPER_DATA_RETURN_MA_SA,
+        ):
+            temperature = get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(register_name), "value"
+            )
+            if temperature is not None:
+                return temperature
+
+        return None
 
     @property
     def brine_out_temperature(self):
