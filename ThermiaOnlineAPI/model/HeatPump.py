@@ -19,6 +19,7 @@ from ThermiaOnlineAPI.const import (
     REG_OPERATIONAL_STATUS_PRIO1,
     REG_OPERATIONAL_STATUS_PRIORITY_BITMASK,
     REG_OPER_DATA_RETURN,
+    REG_OPER_DATA_RETURN_MA_SA,
     REG_OPER_DATA_SUPPLY_MA_SA,
     REG_OPER_TIME_COMPRESSOR,
     REG_OPER_TIME_HEATING,
@@ -623,10 +624,20 @@ class ThermiaHeatPump:
 
     @property
     def return_line_temperature(self):
-        return get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_RETURN_LINE), "value"
-        ) or get_dict_value_or_none(
-            self.__get_temperature_data_by_register_name(REG_OPER_DATA_RETURN), "value"
+        return (
+            get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(REG_RETURN_LINE), "value"
+            )
+            or get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(REG_OPER_DATA_RETURN),
+                "value",
+            )
+            or get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(
+                    REG_OPER_DATA_RETURN_MA_SA
+                ),
+                "value",
+            )
         )
 
     @property

@@ -71,7 +71,7 @@ def test_diplomat_duo_921_heating(requests_mock):
 
 
 def test_itec_iq(requests_mock):
-    setup_thermia_and_perform_basic_tests(
+    heat_pump = setup_thermia_and_perform_basic_tests(
         requests_mock,
         "iTec_IQ.txt",
         expected_model="iTec",
@@ -95,6 +95,8 @@ def test_itec_iq(requests_mock):
         expected_available_power_statuses=[],
         expected_operational_status_pid_value=50,
     )
+
+    assert heat_pump.return_line_temperature == 24.0
 
 
 def test_ncp_1024(requests_mock):
@@ -148,7 +150,7 @@ def test_ncp_1028(requests_mock):
 
 
 def test_atec_dhp_aq(requests_mock):
-    setup_thermia_and_perform_basic_tests(
+    heat_pump = setup_thermia_and_perform_basic_tests(
         requests_mock,
         "ATEC_DHP_AQ.txt",
         expected_model="ATEC",
@@ -171,3 +173,5 @@ def test_atec_dhp_aq(requests_mock):
         ],
         expected_available_power_statuses=[],
     )
+
+    assert heat_pump.return_line_temperature == 29.0
