@@ -186,10 +186,19 @@ def test_atec_dhp_aq(requests_mock):
 
 
 @pytest.mark.parametrize(
-    "register_name",
-    ["REG_RETURN_LINE", "REG_OPER_DATA_RETURN", "REG_OPER_DATA_RETURN_MA_SA"],
+    "property_name, register_name",
+    [
+        ("supply_line_temperature", "REG_SUPPLY_LINE"),
+        ("supply_line_temperature", "REG_OPER_DATA_SUPPLY_MA_SA"),
+        ("desired_supply_line_temperature", "REG_DESIRED_SUPPLY_LINE"),
+        ("desired_supply_line_temperature", "REG_DESIRED_SUPPLY_LINE_TEMP"),
+        ("desired_supply_line_temperature", "REG_DESIRED_SYS_SUPPLY_LINE_TEMP"),
+        ("return_line_temperature", "REG_RETURN_LINE"),
+        ("return_line_temperature", "REG_OPER_DATA_RETURN"),
+        ("return_line_temperature", "REG_OPER_DATA_RETURN_MA_SA"),
+    ],
 )
-def test_return_line_temperature_can_be_zero(requests_mock, register_name):
+def test_line_temperatures_can_be_zero(requests_mock, property_name, register_name):
     __mock_auth_requests(requests_mock)
     test_data = __mock_data_requests(requests_mock, "ATEC_DHP_AQ.txt")
     register = {
@@ -204,4 +213,4 @@ def test_return_line_temperature_can_be_zero(requests_mock, register_name):
 
     heat_pump = Thermia("username", "password").heat_pumps[0]
 
-    assert heat_pump.return_line_temperature == 0.0
+    assert getattr(heat_pump, property_name) == 0.0
