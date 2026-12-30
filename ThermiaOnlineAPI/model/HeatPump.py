@@ -635,21 +635,18 @@ class ThermiaHeatPump:
 
     @property
     def return_line_temperature(self):
-        return (
-            get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(REG_RETURN_LINE), "value"
+        for register_name in (
+            REG_RETURN_LINE,
+            REG_OPER_DATA_RETURN,
+            REG_OPER_DATA_RETURN_MA_SA,
+        ):
+            temperature = get_dict_value_or_none(
+                self.__get_temperature_data_by_register_name(register_name), "value"
             )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(REG_OPER_DATA_RETURN),
-                "value",
-            )
-            or get_dict_value_or_none(
-                self.__get_temperature_data_by_register_name(
-                    REG_OPER_DATA_RETURN_MA_SA
-                ),
-                "value",
-            )
-        )
+            if temperature is not None:
+                return temperature
+
+        return None
 
     @property
     def brine_out_temperature(self):
