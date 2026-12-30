@@ -23,6 +23,10 @@ from .setup import __mock_auth_requests
             '{"error":"invalid_grant"}',
             AuthenticationException,
         ),
+        (AZURE_AUTH_GET_TOKEN_URL, 401, "", AuthenticationException),
+        (AZURE_AUTH_GET_TOKEN_URL, 403, "", NetworkException),
+        (AZURE_AUTH_GET_TOKEN_URL, 408, "", NetworkException),
+        (AZURE_AUTH_GET_TOKEN_URL, 429, "", NetworkException),
         (AZURE_AUTH_GET_TOKEN_URL, 503, "", NetworkException),
     ],
 )

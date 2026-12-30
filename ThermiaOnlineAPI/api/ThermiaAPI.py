@@ -760,9 +760,9 @@ class ThermiaAPI:
                     + request_token.text
                 )
                 _LOGGER.error(error_text)
-                if request_token.status_code >= 500:
-                    raise NetworkException(error_text, request_token.status_code)
-                raise AuthenticationException(error_text, request_token.status_code)
+                if request_token.status_code in (400, 401):
+                    raise AuthenticationException(error_text, request_token.status_code)
+                raise NetworkException(error_text, request_token.status_code)
 
             request_token_text = request_token.text
 
