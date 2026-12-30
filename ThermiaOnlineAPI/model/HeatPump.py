@@ -157,20 +157,21 @@ class ThermiaHeatPump:
 
         self._LOGGER.info("Setting temperature to " + str(temperature))
 
-        self.__status["heatingEffect"] = (
-            temperature  # update local state before refetching data
-        )
         self.__api_interface.set_temperature(self, temperature)
+        if self.__status is not None:
+            self.__status["heatingEffect"] = (
+                temperature  # update local state before refetching data
+            )
         self.update_data()
 
     def set_operation_mode(self, mode: str):
         self._LOGGER.info("Setting operation mode to " + str(mode))
 
+        self.__api_interface.set_operation_mode(self, mode)
         if self.__group_operational_operation is not None:
             self.__group_operational_operation["current"] = (
                 mode  # update local state before refetching data
             )
-        self.__api_interface.set_operation_mode(self, mode)
         self.update_data()
 
     def set_hot_water_switch_state(self, state: int):
@@ -180,10 +181,10 @@ class ThermiaHeatPump:
             self._LOGGER.error("Hot water switch not available")
             return
 
+        self.__api_interface.set_hot_water_switch_state(self, state)
         self.__group_hot_water["hot_water_switch"] = (
             state  # update local state before refetching data
         )
-        self.__api_interface.set_hot_water_switch_state(self, state)
         self.update_data()
 
     def set_hot_water_boost_switch_state(self, state: int):
@@ -193,10 +194,10 @@ class ThermiaHeatPump:
             self._LOGGER.error("Hot water switch not available")
             return
 
+        self.__api_interface.set_hot_water_boost_switch_state(self, state)
         self.__group_hot_water["hot_water_boost_switch"] = (
             state  # update local state before refetching data
         )
-        self.__api_interface.set_hot_water_boost_switch_state(self, state)
         self.update_data()
 
     def get_all_available_register_groups(self):
@@ -328,10 +329,14 @@ class ThermiaHeatPump:
         }
 
     def __get_active_alarms(self):
+        alarms = self.__alarms
+        if isinstance(alarms, dict):
+            alarms = alarms.get("items")
+
         active_alarms = filter(
-            lambda alarm: get_dict_value_or_default(alarm, "isActiveAlarm", False)
-            is True,
-            self.__alarms or [],
+            lambda alarm: isinstance(alarm, dict)
+            and get_dict_value_or_default(alarm, "isActiveAlarm", False) is True,
+            alarms or [],
         )
         return list(active_alarms)
 
@@ -520,7 +525,13 @@ class ThermiaHeatPump:
 
     @property
     def last_online(self):
+        """Last online time in the installation's local time zone (naive ISO string)."""
         return get_dict_value_or_none(self.__info, "lastOnline")
+
+    @property
+    def last_online_utc(self):
+        """Last online time in UTC (naive ISO string)."""
+        return get_dict_value_or_none(self.__device_data, "lastOnline")
 
     @property
     def model(self):

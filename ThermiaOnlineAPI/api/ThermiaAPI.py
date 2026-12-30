@@ -188,9 +188,14 @@ class ThermiaAPI:
             )
             return None
 
-        return utils.get_response_json_or_log_and_raise_exception(
+        data = utils.get_response_json_or_log_and_raise_exception(
             request, "Error in getting device's alarms."
         )
+
+        if isinstance(data, dict):
+            return data.get("items") or []
+
+        return data
 
     def get_historical_data_registers(self, device_id: str):
         self.__check_token_validity()
@@ -530,9 +535,17 @@ class ThermiaAPI:
             "clientUuid": "api-client-uuid",
         }
 
-        request = self.__session.post(
-            url, headers=self.__default_request_headers, json=body
-        )
+        try:
+            request = self.__session.post(
+                url, headers=self.__default_request_headers, json=body
+            )
+        except requests.exceptions.RequestException as exc:
+            _LOGGER.error(
+                "Error setting register %s value: %s", register_index, exc
+            )
+            raise NetworkException(
+                f"Error setting register {register_index} value: {exc}"
+            ) from exc
 
         status = request.status_code
         if status != 200:
@@ -543,6 +556,10 @@ class ThermiaAPI:
                 + str(status)
                 + ", Response: "
                 + request.text
+            )
+            raise NetworkException(
+                f"Error setting register {register_index} value. Status: {status}",
+                status,
             )
 
     def __fetch_configuration(self):
