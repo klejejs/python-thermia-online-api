@@ -327,10 +327,14 @@ class ThermiaHeatPump:
         }
 
     def __get_active_alarms(self):
+        alarms = self.__alarms
+        if isinstance(alarms, dict):
+            alarms = alarms.get("items")
+
         active_alarms = filter(
-            lambda alarm: get_dict_value_or_default(alarm, "isActiveAlarm", False)
-            is True,
-            self.__alarms or [],
+            lambda alarm: isinstance(alarm, dict)
+            and get_dict_value_or_default(alarm, "isActiveAlarm", False) is True,
+            alarms or [],
         )
         return list(active_alarms)
 

@@ -188,9 +188,14 @@ class ThermiaAPI:
             )
             return None
 
-        return utils.get_response_json_or_log_and_raise_exception(
+        data = utils.get_response_json_or_log_and_raise_exception(
             request, "Error in getting device's alarms."
         )
+
+        if isinstance(data, dict):
+            return data.get("items") or []
+
+        return data
 
     def get_historical_data_registers(self, device_id: str):
         self.__check_token_validity()
