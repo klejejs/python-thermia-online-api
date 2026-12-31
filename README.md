@@ -108,7 +108,7 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `get_all_available_register_groups()` | Return a list of all available register groups for the heat pump |
 | `get_available_registers_for_group(register_group)` | Return a list of all available registers for specified register group |
 | `get_register_data_by_register_group_and_name(register_group, register_name)` | Return data for specified register group and name |
-| `set_register_data_by_register_group_and_name(register_group, register_name, value)` | Set register value for specified register group and name. Raises `NetworkException` if the register is not found, or if Thermia answers with an error. Other exceptions are raised if the connection fails or the answer is not valid JSON while looking up the register |
+| `set_register_data_by_register_group_and_name(register_group, register_name, value)` | Set register value for specified register group and name. Raises `NetworkException` if the register is not found, or if looking it up or changing it fails |
 | --- | --- |
 | Change heat pump state | |
 | `set_temperature()` | Set the target temperature for the Heat Pump |

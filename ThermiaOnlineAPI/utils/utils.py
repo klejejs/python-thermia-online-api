@@ -5,6 +5,8 @@ import random
 import string
 from typing import Any, TypeVar
 
+from ..exceptions.NetworkException import NetworkException
+
 T = TypeVar("T")
 
 
@@ -64,4 +66,6 @@ def get_response_json_or_log_and_raise_exception(response, message: str):
         return response.json()
     except Exception as e:
         _LOGGER.error(f"{message} {response.status_code} {response.text}")
-        raise Exception(f"{message} {response.status_code} {response.text}") from e
+        raise NetworkException(
+            f"{message} {response.status_code} {response.text}", response.status_code
+        ) from e
