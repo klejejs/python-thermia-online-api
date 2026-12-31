@@ -14,6 +14,10 @@ def test_passive_cooling(requests_mock):
 
     assert heat_pump.passive_cooling_switch_state == 1
     assert heat_pump.cooling_supply_line_temperature_setpoint == 18.0
+    assert heat_pump.cooling_supply_line_min_temperature_value == 18.0
+    assert heat_pump.cooling_supply_line_max_temperature_value == 25.0
+    assert heat_pump.cooling_supply_line_temperature_step == 1.0
+    assert heat_pump.is_cooling_supply_line_temperature_read_only is False
 
 
 @pytest.mark.parametrize(
@@ -46,6 +50,10 @@ def test_heat_pump_without_passive_cooling(requests_mock, test_data_file):
 
     assert heat_pump.passive_cooling_switch_state is None
     assert heat_pump.cooling_supply_line_temperature_setpoint is None
+    assert heat_pump.cooling_supply_line_min_temperature_value is None
+    assert heat_pump.cooling_supply_line_max_temperature_value is None
+    assert heat_pump.cooling_supply_line_temperature_step is None
+    assert heat_pump.is_cooling_supply_line_temperature_read_only is None
     assert not register_write.called
 
 

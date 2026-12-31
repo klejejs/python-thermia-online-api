@@ -96,6 +96,10 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | Passive cooling data | |
 | `passive_cooling_switch_state` | Int value indicating the Heat Pump passive cooling switch state (0 or 1) or None if not available |
 | `cooling_supply_line_temperature_setpoint` | Target cooling supply line temperature in Celsius, or None if not available |
+| `cooling_supply_line_min_temperature_value` | Minimum target cooling supply line temperature that can be set, or None if not available |
+| `cooling_supply_line_max_temperature_value` | Maximum target cooling supply line temperature that can be set, or None if not available |
+| `cooling_supply_line_temperature_step` | Step value for the target cooling supply line temperature, or None if not available |
+| `is_cooling_supply_line_temperature_read_only` | Boolean value indicating if the target cooling supply line temperature is read-only, or None if not available |
 | --- | --- |
 | Historical data | |
 | `historical_data_registers` | List of available registers to use for historical data fetching |
