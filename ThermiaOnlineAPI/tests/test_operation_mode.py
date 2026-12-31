@@ -31,9 +31,13 @@ def test_mode_that_can_not_be_selected_is_not_sent(requests_mock):
     assert not register_write.called
 
 
-@pytest.mark.parametrize("test_data_file", ["ncp_1024.txt", "ncp_1033.txt"])
-def test_current_mode_is_reported_when_it_can_not_be_selected(
-    requests_mock, monkeypatch, test_data_file
+# OFF can not be selected on either, but only ncp_1033.txt has a writable register
+@pytest.mark.parametrize(
+    "test_data_file, is_off_available",
+    [("ncp_1024.txt", True), ("ncp_1033.txt", False)],
+)
+def test_heat_pump_that_is_off(
+    requests_mock, monkeypatch, test_data_file, is_off_available
 ):
     parse_debug_file = setup.parse_debug_file
 
@@ -49,4 +53,4 @@ def test_current_mode_is_reported_when_it_can_not_be_selected(
     _, heat_pump, _ = setup_thermia(requests_mock, test_data_file)
 
     assert heat_pump.operation_mode == "OFF"
-    assert "OFF" not in heat_pump.available_operation_modes
+    assert ("OFF" in heat_pump.available_operation_modes) == is_off_available

@@ -78,8 +78,8 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | --- | --- |
 | Operation Mode data | |
 | `operation_mode` | Current operation mode of the Heat Pump |
-| `available_operation_modes` | List of operation modes that can be selected. `operation_mode` can be a mode that is not in it, for example `OFF` on some models |
-| `available_operation_mode_map` | Dictionary mapping the values of the selectable operation modes to their names |
+| `available_operation_modes` | List of available operation modes for the Heat Pump. If the operation mode can be changed, modes that can not be selected are left out, for example `OFF` on some models |
+| `available_operation_mode_map` | Dictionary mapping the values of the available operation modes to their names |
 | `is_operation_mode_read_only` | Boolean value indicating if the Heat Pump operation mode is read-only |
 | --- | --- |
 | Hot Water data | |

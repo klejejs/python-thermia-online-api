@@ -330,13 +330,19 @@ class ThermiaAPI:
                 # Something has gone wrong or operation mode not supported
                 return None
 
+            is_read_only = data["isReadOnly"]
+
             return {
                 "current": current_operation_mode[0],
-                # The heat pump can be in a mode that can not be selected
+                # A writable register can still have modes that can not be selected
                 "available": self.__get_operation_modes_map(
-                    [d for d in operation_modes_data if not d.get("isReadonly")]
+                    [
+                        d
+                        for d in operation_modes_data
+                        if is_read_only or not d.get("isReadonly")
+                    ]
                 ),
-                "isReadOnly": data["isReadOnly"],
+                "isReadOnly": is_read_only,
             }
 
         return None

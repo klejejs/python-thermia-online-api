@@ -140,7 +140,7 @@ def test_ncp_1024(requests_mock):
         "ncp_1024.txt",
         expected_model="NCP 1024",
         expected_model_id="NCP 1024",
-        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
@@ -165,7 +165,7 @@ def test_ncp_1028(requests_mock):
         "ncp_1028.txt",
         expected_model="NCP 1028",
         expected_model_id="NCP 1028",
-        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
@@ -190,7 +190,7 @@ def test_ncp_1029(requests_mock):
         "ncp_1029.txt",
         expected_model="NCP 1029",
         expected_model_id="NCP 1029",
-        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
