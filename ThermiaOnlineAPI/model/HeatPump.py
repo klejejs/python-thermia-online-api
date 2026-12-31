@@ -437,6 +437,11 @@ class ThermiaHeatPump:
             "value": data["registerValue"],
         }
 
+    def __get_cooling_supply_line_temperature_data(self):
+        return self.__get_data_from_group_by_register_name(
+            self.__group_passive_cooling, REG_DESIRED_COOLING_SUPPLY
+        )
+
     def __get_active_alarms(self):
         alarms = self.__alarms
         if isinstance(alarms, dict):
@@ -779,10 +784,31 @@ class ThermiaHeatPump:
     @property
     def cooling_supply_line_temperature_setpoint(self):
         return get_dict_value_or_none(
-            self.__get_data_from_group_by_register_name(
-                self.__group_passive_cooling, REG_DESIRED_COOLING_SUPPLY
-            ),
-            "value",
+            self.__get_cooling_supply_line_temperature_data(), "value"
+        )
+
+    @property
+    def cooling_supply_line_min_temperature_value(self):
+        return get_dict_value_or_none(
+            self.__get_cooling_supply_line_temperature_data(), "minValue"
+        )
+
+    @property
+    def cooling_supply_line_max_temperature_value(self):
+        return get_dict_value_or_none(
+            self.__get_cooling_supply_line_temperature_data(), "maxValue"
+        )
+
+    @property
+    def cooling_supply_line_temperature_step(self):
+        return get_dict_value_or_none(
+            self.__get_cooling_supply_line_temperature_data(), "step"
+        )
+
+    @property
+    def is_cooling_supply_line_temperature_read_only(self) -> Optional[bool]:
+        return get_dict_value_or_none(
+            self.__get_cooling_supply_line_temperature_data(), "isReadOnly"
         )
 
     ###########################################################################
