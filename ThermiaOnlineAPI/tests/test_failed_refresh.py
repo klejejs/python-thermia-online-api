@@ -70,6 +70,66 @@ def test_change_is_kept_when_the_refresh_after_it_fails(
     assert "Reading the heat pump again after a change failed" in caplog.text
 
 
+def test_switch_can_be_changed_after_a_failed_refresh(requests_mock):
+    register_write = requests_mock.post(
+        f"{API_URL}/Registers/Installations/test-id/Registers"
+    )
+    _, heat_pump, _ = setup_thermia(requests_mock, "ncp_1033.txt")
+    switch_register_id = heat_pump.get_register_indexes()["hot_water_switch"]
+    requests_mock.get(
+        f"{API_URL}/Registers/Installations/test-id/Groups/REG_GROUP_HOT_WATER",
+        status_code=404,
+    )
+    requests_mock.get(
+        f"{API_URL}/installation/test-id/events",
+        exc=requests.exceptions.ConnectionError,
+    )
+    heat_pump.set_temperature(20)
+
+    heat_pump.set_hot_water_switch_state(0)
+
+    assert register_write.call_count == 2
+    body = register_write.last_request.json()
+    assert body["registerSpecificationId"] == switch_register_id
+    assert body["registerValue"] == 0
+
+
+@pytest.mark.parametrize("mode", ["OFF", "UNKNOWN_MODE"])
+def test_refused_operation_mode_is_not_shown(requests_mock, mode):
+    register_write = requests_mock.post(
+        f"{API_URL}/Registers/Installations/test-id/Registers"
+    )
+    _, heat_pump, _ = setup_thermia(requests_mock, "ncp_1033.txt")
+    requests_mock.get(
+        f"{API_URL}/installations/test-id", exc=requests.exceptions.ConnectionError
+    )
+
+    heat_pump.set_operation_mode(mode)
+
+    assert not register_write.called
+    assert heat_pump.operation_mode == "AUTO"
+
+
+def test_temperature_without_a_register_is_not_shown(requests_mock):
+    register_write = requests_mock.post(
+        f"{API_URL}/Registers/Installations/test-id/Registers"
+    )
+    _, heat_pump, test_data = setup_thermia(requests_mock, "ncp_1033.txt")
+    requests_mock.get(
+        f"{API_URL}/installationstatus/test-id/status",
+        json={**test_data["status"], "heatingEffectRegisters": [None, None]},
+    )
+    heat_pump.update_data()
+    requests_mock.get(
+        f"{API_URL}/installations/test-id", exc=requests.exceptions.ConnectionError
+    )
+
+    heat_pump.set_temperature(20)
+
+    assert not register_write.called
+    assert heat_pump.heat_temperature == test_data["status"]["heatingEffect"]
+
+
 def test_failed_update_data_still_raises(requests_mock):
     _, heat_pump, _ = setup_thermia(requests_mock, "ncp_1033.txt")
     requests_mock.get(

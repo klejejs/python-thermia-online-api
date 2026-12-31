@@ -159,12 +159,14 @@ class ThermiaHeatPump:
 
     def __update_data_after_change(self):
         previous_data = self.__dict__.copy()
+        register_indexes = self.__register_indexes.copy()
 
         try:
             self.update_data()
         except (requests.exceptions.RequestException, NetworkException) as exc:
             # The requests before the failed one have already replaced some data
             self.__dict__.update(previous_data)
+            self.__register_indexes = register_indexes
             self._LOGGER.warning(
                 "Reading the heat pump again after a change failed: %s", exc
             )
@@ -186,6 +188,10 @@ class ThermiaHeatPump:
             self._LOGGER.error("Status not available, cannot set temperature")
             return
 
+        if self.__register_indexes["temperature"] is None:
+            self._LOGGER.error("Temperature register not available")
+            return
+
         self._LOGGER.info("Setting temperature to " + str(temperature))
 
         self.__api_interface.set_temperature(self, temperature)
@@ -197,6 +203,14 @@ class ThermiaHeatPump:
 
     def set_operation_mode(self, mode: str):
         self._LOGGER.info("Setting operation mode to " + str(mode))
+
+        if self.is_operation_mode_read_only:
+            self._LOGGER.error("Operation mode is read-only")
+            return
+
+        if mode not in self.available_operation_modes:
+            self._LOGGER.error("Operation mode not available")
+            return
 
         self.__api_interface.set_operation_mode(self, mode)
         if self.__group_operational_operation is not None:
