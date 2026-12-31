@@ -43,6 +43,7 @@ from ThermiaOnlineAPI.const import (
     DATETIME_FORMAT,
     REG_OPER_DATA_BUFFER_TANK,
 )
+from ThermiaOnlineAPI.exceptions.NetworkException import NetworkException
 
 from ..utils.utils import get_dict_value_or_none, get_dict_value_or_default
 
@@ -236,6 +237,11 @@ class ThermiaHeatPump:
 
     def set_pool_temperature(self, temperature: int):
         self._LOGGER.info("Setting pool temperature to " + str(temperature))
+
+        if self.pool_temperature_setpoint is None:
+            self._LOGGER.error("Pool temperature not available")
+            return
+
         self.set_register_data_by_register_group_and_name(
             REG_GROUP_POOL, REG_DESIRED_POOL, temperature
         )
@@ -320,7 +326,9 @@ class ThermiaHeatPump:
                 + " and register: "
                 + register_name
             )
-            return None
+            raise NetworkException(
+                f"Register {register_name} not found in group {register_group}"
+            )
 
         self.__api_interface.set_register_value(self, register_data["id"], value)
         self.update_data()
