@@ -17,6 +17,19 @@ from .setup import THERMIA_TEST_URL, __mock_auth_requests, __mock_data_requests
             "hot_water_boost_switch_state",
             1,
         ),
+        ("ncp_1029.txt", "set_pool_temperature", "pool_temperature_setpoint", 28),
+        (
+            "ncp_1033.txt",
+            "set_passive_cooling_switch_state",
+            "passive_cooling_switch_state",
+            0,
+        ),
+        (
+            "ncp_1033.txt",
+            "set_cooling_supply_line_temperature",
+            "cooling_supply_line_temperature_setpoint",
+            20,
+        ),
     ],
 )
 def test_failed_write_keeps_the_previous_state(

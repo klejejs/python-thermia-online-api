@@ -157,6 +157,20 @@ class ThermiaHeatPump:
         )
         self.__running_power_statuses = self.__get_running_power_statuses()
 
+    def __update_data_after_change(self):
+        previous_data = self.__dict__.copy()
+        register_indexes = self.__register_indexes.copy()
+
+        try:
+            self.update_data()
+        except (requests.exceptions.RequestException, NetworkException) as exc:
+            # The requests before the failed one have already replaced some data
+            self.__dict__.update(previous_data)
+            self.__register_indexes = register_indexes
+            self._LOGGER.warning(
+                "Reading the heat pump again after a change failed: %s", exc
+            )
+
     def get_register_indexes(self):
         return self.__register_indexes
 
@@ -174,6 +188,10 @@ class ThermiaHeatPump:
             self._LOGGER.error("Status not available, cannot set temperature")
             return
 
+        if self.__register_indexes["temperature"] is None:
+            self._LOGGER.error("Temperature register not available")
+            return
+
         self._LOGGER.info("Setting temperature to " + str(temperature))
 
         self.__api_interface.set_temperature(self, temperature)
@@ -181,17 +199,25 @@ class ThermiaHeatPump:
             self.__status["heatingEffect"] = (
                 temperature  # update local state before refetching data
             )
-        self.update_data()
+        self.__update_data_after_change()
 
     def set_operation_mode(self, mode: str):
         self._LOGGER.info("Setting operation mode to " + str(mode))
+
+        if self.is_operation_mode_read_only:
+            self._LOGGER.error("Operation mode is read-only")
+            return
+
+        if mode not in self.available_operation_modes:
+            self._LOGGER.error("Operation mode not available")
+            return
 
         self.__api_interface.set_operation_mode(self, mode)
         if self.__group_operational_operation is not None:
             self.__group_operational_operation["current"] = (
                 mode  # update local state before refetching data
             )
-        self.update_data()
+        self.__update_data_after_change()
 
     def set_hot_water_switch_state(self, state: int):
         self._LOGGER.info("Setting hot water switch to " + str(state))
@@ -204,7 +230,7 @@ class ThermiaHeatPump:
         self.__group_hot_water["hot_water_switch"] = (
             state  # update local state before refetching data
         )
-        self.update_data()
+        self.__update_data_after_change()
 
     def set_hot_water_boost_switch_state(self, state: int):
         self._LOGGER.info("Setting hot water boost switch to " + str(state))
@@ -217,7 +243,7 @@ class ThermiaHeatPump:
         self.__group_hot_water["hot_water_boost_switch"] = (
             state  # update local state before refetching data
         )
-        self.update_data()
+        self.__update_data_after_change()
 
     def set_hot_water_mode(self, mode: str):
         self._LOGGER.info("Setting hot water mode to " + str(mode))
@@ -236,7 +262,7 @@ class ThermiaHeatPump:
             self, hot_water_mode["registerId"], mode_value
         )
         hot_water_mode["current"] = mode  # update local state before refetching data
-        self.update_data()
+        self.__update_data_after_change()
 
     def set_pool_temperature(self, temperature: int):
         self._LOGGER.info("Setting pool temperature to " + str(temperature))
@@ -340,7 +366,13 @@ class ThermiaHeatPump:
             )
 
         self.__api_interface.set_register_value(self, register_data["id"], value)
-        self.update_data()
+        for group in (self.__group_pool, self.__group_passive_cooling):
+            for register in group or []:
+                if register["registerId"] == register_data["id"]:
+                    register["registerValue"] = (
+                        value  # update local state before refetching data
+                    )
+        self.__update_data_after_change()
 
     def __get_heat_temperature_data(self):
         device_temperature_register_index = self.get_register_indexes()["temperature"]
