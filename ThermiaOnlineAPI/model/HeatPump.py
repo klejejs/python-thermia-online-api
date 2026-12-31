@@ -158,9 +158,13 @@ class ThermiaHeatPump:
         self.__running_power_statuses = self.__get_running_power_statuses()
 
     def __update_data_after_change(self):
+        previous_data = self.__dict__.copy()
+
         try:
             self.update_data()
         except (requests.exceptions.RequestException, NetworkException) as exc:
+            # The requests before the failed one have already replaced some data
+            self.__dict__.update(previous_data)
             self._LOGGER.warning(
                 "Reading the heat pump again after a change failed: %s", exc
             )

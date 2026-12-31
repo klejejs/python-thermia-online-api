@@ -6,6 +6,13 @@ from .setup import THERMIA_TEST_URL, setup_thermia
 API_URL = f"{THERMIA_TEST_URL}/api/v1"
 
 
+# The first and the last request of a refresh. The requests before the last one
+# answer with the old values.
+@pytest.mark.parametrize(
+    "failing_path",
+    ["installations/test-id", "installation/test-id/events"],
+    ids=["first", "last"],
+)
 @pytest.mark.parametrize(
     "failed_response",
     [{"exc": requests.exceptions.ConnectionError}, {"text": "not JSON"}],
@@ -47,13 +54,14 @@ def test_change_is_kept_when_the_refresh_after_it_fails(
     state_property,
     new_value,
     failed_response,
+    failing_path,
 ):
     register_write = requests_mock.post(
         f"{API_URL}/Registers/Installations/test-id/Registers"
     )
     _, heat_pump, _ = setup_thermia(requests_mock, test_data_file)
     assert getattr(heat_pump, state_property) not in (None, new_value)
-    requests_mock.get(f"{API_URL}/installations/test-id", **failed_response)
+    requests_mock.get(f"{API_URL}/{failing_path}", **failed_response)
 
     getattr(heat_pump, setter)(new_value)
 
