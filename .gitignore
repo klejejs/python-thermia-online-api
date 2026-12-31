@@ -24,3 +24,6 @@ debug.txt
 
 # Thermia Online web app downloaded by scripts/fetch_thermia_web_app.py
 .thermia-web/
+
+# Worktrees made by Claude Code
+.claude/worktrees/
