@@ -1,11 +1,28 @@
 import pytest
+import requests
 
+from .. import Thermia
 from ..exceptions import NetworkException
-from .setup import THERMIA_TEST_URL, setup_thermia
+from .setup import (
+    THERMIA_TEST_URL,
+    __mock_auth_requests,
+    __mock_data_requests,
+    setup_thermia,
+)
 
 URL = f"{THERMIA_TEST_URL}/api/v1/Registers/Installations/test-id"
 
 
+@pytest.mark.parametrize(
+    "failed_response",
+    [
+        {"status_code": 500},
+        {"exc": requests.exceptions.ConnectionError},
+        {"exc": requests.exceptions.ReadTimeout},
+        {"text": "not JSON"},
+    ],
+    ids=["error", "connection", "timeout", "invalid JSON"],
+)
 @pytest.mark.parametrize(
     "test_data_file, group, setter, value",
     [
@@ -24,12 +41,25 @@ URL = f"{THERMIA_TEST_URL}/api/v1/Registers/Installations/test-id"
         ("ncp_1029.txt", "REG_GROUP_POOL", "set_pool_temperature", 28),
     ],
 )
-def test_failed_lookup_raises(requests_mock, test_data_file, group, setter, value):
+def test_failed_lookup_raises(
+    requests_mock, test_data_file, group, setter, value, failed_response
+):
     register_write = requests_mock.post(f"{URL}/Registers")
     _, heat_pump, _ = setup_thermia(requests_mock, test_data_file)
-    requests_mock.get(f"{URL}/Groups/{group}", status_code=500)
+    requests_mock.get(f"{URL}/Groups/{group}", **failed_response)
 
     with pytest.raises(NetworkException):
         getattr(heat_pump, setter)(value)
 
     assert not register_write.called
+
+
+def test_invalid_json_raises_network_exception(requests_mock):
+    __mock_auth_requests(requests_mock)
+    __mock_data_requests(requests_mock, "ncp_1033.txt")
+    requests_mock.get(
+        f"{THERMIA_TEST_URL}/api/v1/installations/test-id", text="not JSON"
+    )
+
+    with pytest.raises(NetworkException):
+        Thermia("username", "password").heat_pumps

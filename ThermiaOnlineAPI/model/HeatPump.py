@@ -2,6 +2,9 @@ from collections import ChainMap
 from datetime import datetime
 import logging
 import sys
+
+import requests
+
 from ..utils.utils import pretty_json_string_except
 
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
@@ -315,9 +318,15 @@ class ThermiaHeatPump:
     def set_register_data_by_register_group_and_name(
         self, register_group: str, register_name: str, value: int
     ):
-        register_data = self.get_register_data_by_register_group_and_name(
-            register_group, register_name
-        )
+        try:
+            register_data = self.get_register_data_by_register_group_and_name(
+                register_group, register_name
+            )
+        except requests.exceptions.RequestException as exc:
+            self._LOGGER.error("Error looking up register %s: %s", register_name, exc)
+            raise NetworkException(
+                f"Error looking up register {register_name}: {exc}"
+            ) from exc
 
         if register_data is None:
             self._LOGGER.error(
