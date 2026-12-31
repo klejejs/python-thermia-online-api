@@ -80,6 +80,16 @@ def __mock_data_requests(requests_mock, test_data_file: str):
         json=test_data["groups"]["REG_GROUP_POOL"],
     )
     requests_mock.get(
+        f"{THERMIA_TEST_URL}/api/v1/installationprofiles/{test_data['info']['installationProfileId']}/groups",
+        json=[{"name": group} for group in test_data["groups"]],
+    )
+    # Left unmocked for the profiles without this group, so requesting it fails
+    if "REG_GROUP_PASSIVE_COOLING" in test_data["groups"]:
+        requests_mock.get(
+            f"{THERMIA_TEST_URL}/api/v1/Registers/Installations/test-id/Groups/REG_GROUP_PASSIVE_COOLING",
+            json=test_data["groups"]["REG_GROUP_PASSIVE_COOLING"],
+        )
+    requests_mock.get(
         f"{THERMIA_TEST_URL}/api/v1/installation/test-id/events?onlyActiveAlarms=false",
         json=[],
     )

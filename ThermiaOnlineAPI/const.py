@@ -23,6 +23,7 @@ REG_GROUP_OPERATIONAL_TIME = "REG_GROUP_OPERATIONAL_TIME"
 REG_GROUP_OPERATIONAL_OPERATION = "REG_GROUP_OPERATIONAL_OPERATION"
 REG_GROUP_HOT_WATER = "REG_GROUP_HOT_WATER"
 REG_GROUP_POOL = "REG_GROUP_POOL"
+REG_GROUP_PASSIVE_COOLING = "REG_GROUP_PASSIVE_COOLING"
 
 ###############################################################################
 # Temperature registers
@@ -96,6 +97,13 @@ REG__HOT_WATER_BOOST = "REG__HOT_WATER_BOOST"
 
 REG_DESIRED_POOL = "REG_DESIRED_POOL"
 REG_ACTIVATE_POOL = "REG_ACTIVATE_POOL"
+
+###############################################################################
+# Passive cooling registers
+###############################################################################
+
+REG_PASSIVE_COOL_ENABLE_CONFIGURED = "REG_PASSIVE_COOL_ENABLE_CONFIGURED"
+REG_DESIRED_COOLING_SUPPLY = "REG_DESIRED_COOLING_SUPPLY"
 
 ###############################################################################
 # Operational time registers

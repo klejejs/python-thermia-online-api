@@ -78,8 +78,8 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | --- | --- |
 | Operation Mode data | |
 | `operation_mode` | Current operation mode of the Heat Pump |
-| `available_operation_modes` | List of available operation modes for the Heat Pump |
-| `available_operation_mode_map` | Dictionary mapping operation mode names to their values |
+| `available_operation_modes` | List of available operation modes for the Heat Pump. If the operation mode can be changed, modes that can not be selected are left out, for example `OFF` on some models |
+| `available_operation_mode_map` | Dictionary mapping the values of the available operation modes to their names |
 | `is_operation_mode_read_only` | Boolean value indicating if the Heat Pump operation mode is read-only |
 | --- | --- |
 | Hot Water data | |
@@ -92,6 +92,10 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `pool_temperature` | Measured pool temperature in Celsius |
 | `pool_temperature_setpoint` | Target pool temperature in Celsius, or None if pool is not configured |
 | `is_pool_active` | Boolean value indicating if pool heating is enabled, or None if pool is not configured |
+| --- | --- |
+| Passive cooling data | |
+| `passive_cooling_switch_state` | Int value indicating the Heat Pump passive cooling switch state (0 or 1) or None if not available |
+| `cooling_supply_line_temperature_setpoint` | Target cooling supply line temperature in Celsius, or None if not available |
 | --- | --- |
 | Historical data | |
 | `historical_data_registers` | List of available registers to use for historical data fetching |
@@ -113,6 +117,8 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `set_hot_water_boost_switch_state()` | Set the hot water boost switch state to 0 (off) or 1 (on) for the Heat Pump |
 | `set_hot_water_mode()` | Set the hot water mode for the Heat Pump to one of `available_hot_water_modes` |
 | `set_pool_temperature()` | Set the target pool temperature in Celsius for the Heat Pump |
+| `set_passive_cooling_switch_state()` | Set the passive cooling switch state to 0 (off) or 1 (on) for the Heat Pump |
+| `set_cooling_supply_line_temperature()` | Set the target cooling supply line temperature in Celsius for the Heat Pump |
 | --- | --- |
 | Fetch historical data | |
 | `get_historical_data_for_register()` | Fetch historical data by using register name from `historical_data_registers` together with start_time and end_time of the data in Python datatime format. Returns list of dictionaries which contains data in format `{ "time": datetime, "value": int }` |
