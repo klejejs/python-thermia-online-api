@@ -140,7 +140,7 @@ def test_ncp_1024(requests_mock):
         "ncp_1024.txt",
         expected_model="NCP 1024",
         expected_model_id="NCP 1024",
-        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
@@ -165,7 +165,7 @@ def test_ncp_1028(requests_mock):
         "ncp_1028.txt",
         expected_model="NCP 1028",
         expected_model_id="NCP 1028",
-        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
@@ -190,7 +190,7 @@ def test_ncp_1029(requests_mock):
         "ncp_1029.txt",
         expected_model="NCP 1029",
         expected_model_id="NCP 1029",
-        expected_available_operational_modes=["OFF", "AUX_HEATER_ONLY", "AUTO"],
+        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
         expected_is_operation_mode_read_only=True,
         expected_available_operational_statuses=[
             "STATUS_MANUAL",
@@ -209,6 +209,35 @@ def test_ncp_1029(requests_mock):
         expected_pool_temperature_setpoint=30.0,
         expected_is_pool_active=True,
     )
+
+
+def test_ncp_1033(requests_mock):
+    heat_pump = setup_thermia_and_perform_basic_tests(
+        requests_mock,
+        "ncp_1033.txt",
+        expected_model="NCP 1033",
+        expected_model_id="NCP 1033",
+        expected_available_operational_modes=["AUX_HEATER_ONLY", "AUTO"],
+        expected_is_operation_mode_read_only=False,
+        expected_available_operational_statuses=[
+            "STATUS_MANUAL",
+            "STATUS_DEFROST",
+            "STATUS_HOTWATER",
+            "STATUS_HEAT",
+            "STATUS_COOL",
+            "STATUS_POOL",
+            "STATUS_LEGIONELLA",
+            "STATUS_PASSIVE_COOL",
+            "STATUS_STANDBY",
+            "STATUS_NO_DEMAND",
+            "OPERATION_MODE_OFF",
+        ],
+        expected_available_power_statuses=[],
+    )
+
+    assert heat_pump.running_operational_statuses == ["STATUS_HOTWATER"]
+    assert heat_pump.hot_water_switch_state == 1
+    assert heat_pump.hot_water_boost_switch_state == 1
 
 
 def test_atec_dhp_aq(requests_mock):

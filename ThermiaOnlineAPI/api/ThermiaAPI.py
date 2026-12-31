@@ -13,6 +13,7 @@ from ThermiaOnlineAPI.const import (
     REG_GROUP_OPERATIONAL_OPERATION,
     REG_GROUP_OPERATIONAL_STATUS,
     REG_GROUP_OPERATIONAL_TIME,
+    REG_GROUP_PASSIVE_COOLING,
     REG_GROUP_POOL,
     REG_GROUP_TEMPERATURES,
     REG_HOT_WATER_STATUS,
@@ -318,24 +319,11 @@ class ThermiaAPI:
         operation_modes_data = data.get("valueNames")
 
         if operation_modes_data is not None:
-            operation_modes_map = map(
-                lambda values: (
-                    {
-                        values.get("value"): values.get("name").split(
-                            "REG_VALUE_OPERATION_MODE_"
-                        )[1],
-                    }
-                    if values.get("name") not in REG_OPERATIONMODE_SKIP_VALUES
-                    else {}
-                ),
-                operation_modes_data,
-            )
-            operation_modes_list = list(filter(lambda x: x != {}, operation_modes_map))
-            operation_modes = ChainMap(*operation_modes_list)
-
             current_operation_mode = [
                 name
-                for value, name in operation_modes.items()
+                for value, name in self.__get_operation_modes_map(
+                    operation_modes_data
+                ).items()
                 if value == current_operation_mode_value
             ]
             if len(current_operation_mode) != 1:
@@ -344,11 +332,24 @@ class ThermiaAPI:
 
             return {
                 "current": current_operation_mode[0],
-                "available": operation_modes,
+                # The heat pump can be in a mode that can not be selected
+                "available": self.__get_operation_modes_map(
+                    [d for d in operation_modes_data if not d.get("isReadonly")]
+                ),
                 "isReadOnly": data["isReadOnly"],
             }
 
         return None
+
+    @staticmethod
+    def __get_operation_modes_map(operation_modes_data: list) -> ChainMap:
+        return ChainMap(
+            *[
+                {d["value"]: d["name"].split("REG_VALUE_OPERATION_MODE_")[1]}
+                for d in operation_modes_data
+                if d["name"] not in REG_OPERATIONMODE_SKIP_VALUES
+            ]
+        )
 
     def __get_switch_register_index_and_value_from_group_by_register_name(
         self, register_group: list, register_name: str
@@ -438,6 +439,9 @@ class ThermiaAPI:
 
     def get_group_pool(self, device_id: str):
         return self.__get_register_group(device_id, REG_GROUP_POOL)
+
+    def get_group_passive_cooling(self, device_id: str):
+        return self.__get_register_group(device_id, REG_GROUP_PASSIVE_COOLING)
 
     def set_temperature(self, device: ThermiaHeatPump, temperature):
         device_temperature_register_index = device.get_register_indexes()["temperature"]

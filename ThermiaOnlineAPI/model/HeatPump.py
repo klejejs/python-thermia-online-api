@@ -13,7 +13,9 @@ from ThermiaOnlineAPI.const import (
     REG_ACTUAL_POOL_TEMP,
     REG_COOL_SENSOR_SUPPLY,
     REG_COOL_SENSOR_TANK,
+    REG_DESIRED_COOLING_SUPPLY,
     REG_DESIRED_POOL,
+    REG_GROUP_PASSIVE_COOLING,
     REG_GROUP_POOL,
     REG_DESIRED_SUPPLY_LINE,
     REG_DESIRED_SUPPLY_LINE_TEMP,
@@ -30,6 +32,7 @@ from ThermiaOnlineAPI.const import (
     REG_OPER_TIME_IMM1,
     REG_OPER_TIME_IMM2,
     REG_OPER_TIME_IMM3,
+    REG_PASSIVE_COOL_ENABLE_CONFIGURED,
     REG_PID,
     REG_RETURN_LINE,
     COMP_POWER_STATUS,
@@ -82,6 +85,9 @@ class ThermiaHeatPump:
             "hot_water_mode": None,
         }
         self.__group_pool = None
+        self.__group_passive_cooling = None
+
+        self.__available_register_groups: List[str] = []
 
         self.__alarms = None
         self.__historical_data_registers_map = None
@@ -123,9 +129,12 @@ class ThermiaHeatPump:
         )
         self.__group_operational_operation_read_only = (
             self.__api_interface.get_group_operational_operation_from_status(self)
+            if self.__group_operational_operation is None
+            else None
         )
         self.__group_hot_water = self.__api_interface.get_group_hot_water(self)
         self.__group_pool = self.__api_interface.get_group_pool(self.__device_id)
+        self.__group_passive_cooling = self.__get_group_passive_cooling()
 
         self.__alarms = self.__api_interface.get_all_alarms(self.__device_id)
 
@@ -229,6 +238,30 @@ class ThermiaHeatPump:
         self._LOGGER.info("Setting pool temperature to " + str(temperature))
         self.set_register_data_by_register_group_and_name(
             REG_GROUP_POOL, REG_DESIRED_POOL, temperature
+        )
+
+    def set_passive_cooling_switch_state(self, state: int):
+        self._LOGGER.info("Setting passive cooling switch to " + str(state))
+
+        if self.passive_cooling_switch_state is None:
+            self._LOGGER.error("Passive cooling switch not available")
+            return
+
+        self.set_register_data_by_register_group_and_name(
+            REG_GROUP_PASSIVE_COOLING, REG_PASSIVE_COOL_ENABLE_CONFIGURED, state
+        )
+
+    def set_cooling_supply_line_temperature(self, temperature: int):
+        self._LOGGER.info(
+            "Setting cooling supply line temperature to " + str(temperature)
+        )
+
+        if self.cooling_supply_line_temperature_setpoint is None:
+            self._LOGGER.error("Cooling supply line temperature not available")
+            return
+
+        self.set_register_data_by_register_group_and_name(
+            REG_GROUP_PASSIVE_COOLING, REG_DESIRED_COOLING_SUPPLY, temperature
         )
 
     def get_all_available_register_groups(self):
@@ -347,6 +380,16 @@ class ThermiaHeatPump:
         return self.__get_data_from_group_by_register_name(
             self.__group_operational_time, register_name
         )
+
+    def __get_group_passive_cooling(self):
+        if not self.__available_register_groups:
+            self.__available_register_groups = self.get_all_available_register_groups()
+
+        # Only some installation profiles have this group
+        if REG_GROUP_PASSIVE_COOLING not in self.__available_register_groups:
+            return None
+
+        return self.__api_interface.get_group_passive_cooling(self.__device_id)
 
     def __get_pool_data_by_register_name(self, register_name: str):
         if self.__group_pool is None:
@@ -716,6 +759,15 @@ class ThermiaHeatPump:
             "value",
         )
 
+    @property
+    def cooling_supply_line_temperature_setpoint(self):
+        return get_dict_value_or_none(
+            self.__get_data_from_group_by_register_name(
+                self.__group_passive_cooling, REG_DESIRED_COOLING_SUPPLY
+            ),
+            "value",
+        )
+
     ###########################################################################
     # Operational status (REG_GROUP_OPERATIONAL_STATUS)
     ###########################################################################
@@ -896,6 +948,20 @@ class ThermiaHeatPump:
                 self.__group_hot_water["hot_water_mode"], "available", {}
             ).values()
         )
+
+    ###########################################################################
+    # Passive cooling data
+    ###########################################################################
+
+    @property
+    def passive_cooling_switch_state(self) -> Optional[int]:
+        value = get_dict_value_or_none(
+            self.__get_data_from_group_by_register_name(
+                self.__group_passive_cooling, REG_PASSIVE_COOL_ENABLE_CONFIGURED
+            ),
+            "value",
+        )
+        return None if value is None else int(value)
 
     ###########################################################################
     # Alarm data

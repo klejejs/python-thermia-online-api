@@ -23,6 +23,10 @@ def mock_heat_pump_requests(requests_mock, device_id, data):
         f"{api_url}/installationstatus/{device_id}/status", json=data["status"]
     )
     requests_mock.get(f"{api_url}/installation/{device_id}/events", json=[])
+    requests_mock.get(
+        f"{api_url}/installationprofiles/{data['info']['installationProfileId']}/groups",
+        json=[{"name": group} for group in data["groups"]],
+    )
     for group in [
         "REG_GROUP_TEMPERATURES",
         "REG_GROUP_OPERATIONAL_STATUS",
