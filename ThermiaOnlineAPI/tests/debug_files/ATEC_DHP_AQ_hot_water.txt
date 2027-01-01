@@ -1,0 +1,1292 @@
+########## DEBUG START ##########
+self.__info:
+{
+    "capabilities": {
+        "softwareUpdate": false
+    },
+    "createdWhen": "2021-01-19T17:52:08.908",
+    "deviceConnectionType": "Dcm",
+    "gatewaySerialNumber": null,
+    "hasLinkUnit": false,
+    "heating": {
+        "status": "normal"
+    },
+    "hotwater": {
+        "status": "normal"
+    },
+    "installationProfileId": 1002,
+    "isOnline": true,
+    "lastOnline": "2027-01-01T17:37:39.816",
+    "model": "",
+    "serialNumber": null
+}
+
+
+self.__status:
+{
+    "activeInternetConnection": null,
+    "connectionSignalStrength": null,
+    "dcmVersion": "2.0.17",
+    "deviceConnectionType": "Dcm",
+    "hasIndoorTempSensor": false,
+    "heatingEffect": 15.0,
+    "heatingEffectRegisters": [
+        null,
+        107000
+    ],
+    "hotWaterRegistryName": "UI_TAP_WATER",
+    "hotWaterTemperature": 54.0,
+    "indoorTemperature": 20.0,
+    "isGaugeDifferenciated": false,
+    "isHeatingEffectSetByUser": false,
+    "isHotWaterActive": true,
+    "isOutdoorTempSensorFunctioning": true,
+    "isReducedHeatingEffectSetByUser": false,
+    "linkIntegrationStatus": false,
+    "outdoorTemperature": 2.0,
+    "programVersion": "3.0.0",
+    "reducedHeatingEffect": 19.0,
+    "reducedHeatingEffectRegisters": [
+        null,
+        107052
+    ],
+    "roomFactor": 2,
+    "tcVersion": null
+}
+
+
+self.__device_data:
+{
+    "activeInternetConnection": null,
+    "deviceConnectionType": "Dcm",
+    "firmwareVersion": "3.0.0",
+    "isOnline": true,
+    "lastOnline": "2027-01-01T16:37:39.816",
+    "model": "",
+    "profile": {
+        "icon": 2,
+        "id": 1002,
+        "name": "DHP AQ",
+        "thermiaName": "ATEC"
+    },
+    "serialNumber": null
+}
+
+
+All available groups:
+[
+    {
+        "description": null,
+        "id": 50,
+        "name": "REG_GROUP_DEVICETIME",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 23,
+        "name": "REG_GROUP_HOT_WATER",
+        "parentId": null,
+        "visibility": 2
+    },
+    {
+        "description": null,
+        "id": 14,
+        "name": "REG_GROUP_OPERATIONAL_OPERATION",
+        "parentId": null,
+        "visibility": 1
+    },
+    {
+        "description": null,
+        "id": 2,
+        "name": "REG_GROUP_OPERATIONAL_STATUS",
+        "parentId": null,
+        "visibility": 3
+    },
+    {
+        "description": null,
+        "id": 3,
+        "name": "REG_GROUP_TEMPERATURES",
+        "parentId": null,
+        "visibility": 3
+    },
+    {
+        "description": null,
+        "id": 10,
+        "name": "REG_GROUP_OPERATIONAL_TIME",
+        "parentId": null,
+        "visibility": 3
+    },
+    {
+        "description": null,
+        "id": 7,
+        "name": "REG_GROUP_POOL",
+        "parentId": null,
+        "visibility": 2
+    },
+    {
+        "description": null,
+        "id": 19,
+        "name": "REG_GROUP_HEATING_CURVE",
+        "parentId": null,
+        "visibility": 1
+    },
+    {
+        "description": null,
+        "id": 20,
+        "name": "REG_GROUP_HEAT_PUMP",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 27,
+        "name": "REG_GROUP_IMMERSION_HEATER",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 17,
+        "name": "REG_GROUP_OPERATIONAL_DIAGNOSTICS",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 16,
+        "name": "REG_GROUP_SOFTWARE_VERSIONS",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 6,
+        "name": "REG_GROUP_COOLING",
+        "parentId": null,
+        "visibility": 1
+    },
+    {
+        "description": null,
+        "id": 21,
+        "name": "REG_GROUP_IMMERSION_HEATER_AUX",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 42,
+        "name": "REG_GROUP_CALIBRATION",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 49,
+        "name": "SPF",
+        "parentId": null,
+        "visibility": null
+    },
+    {
+        "description": null,
+        "id": 53,
+        "name": "REG_GROUP_BUFFER_TANK",
+        "parentId": null,
+        "visibility": 1
+    },
+    {
+        "description": null,
+        "id": 45,
+        "name": "REG_GROUP_DEFROSTING",
+        "parentId": null,
+        "visibility": 3
+    },
+    {
+        "description": null,
+        "id": 46,
+        "name": "REG_GROUP_TEMPERATURES_SLAVE",
+        "parentId": null,
+        "visibility": 3
+    },
+    {
+        "description": null,
+        "id": 44,
+        "name": "REG_GROUP_CALENDAR",
+        "parentId": null,
+        "visibility": null
+    }
+]
+
+
+Group REG_GROUP_DEVICETIME:
+[]
+
+
+Group REG_GROUP_HOT_WATER:
+[
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107060,
+        "groupId": 23,
+        "groupItemId": 25289,
+        "groupItemOrder": 70600,
+        "groupName": "REG_GROUP_HOT_WATER",
+        "groupOrder": 9500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 1.0,
+        "minValue": 0.0,
+        "modifier": 0,
+        "presentation": "Enumeration",
+        "registerId": 107060,
+        "registerIndex": 1059,
+        "registerName": "REG_HOT_WATER_STATUS",
+        "registerValue": 1.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T14:14:59.779",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": [
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "REG_VALUE_STATUS_OFF",
+                "value": 0,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "REG_VALUE_STATUS_ON",
+                "value": 1,
+                "visible": true
+            }
+        ]
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": true,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107061,
+        "groupId": 23,
+        "groupItemId": 25299,
+        "groupItemOrder": 70610,
+        "groupName": "REG_GROUP_HOT_WATER",
+        "groupOrder": 9500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 55.0,
+        "minValue": 30.0,
+        "modifier": 0,
+        "presentation": "Slider",
+        "registerId": 107061,
+        "registerIndex": 1053,
+        "registerName": "REG_SER_HOT_WATER_START",
+        "registerValue": 47.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2025-01-06T01:41:59.398",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": true,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107063,
+        "groupId": 23,
+        "groupItemId": 25303,
+        "groupItemOrder": 70630,
+        "groupName": "REG_GROUP_HOT_WATER",
+        "groupOrder": 9500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 90.0,
+        "minValue": 0.0,
+        "modifier": 0,
+        "presentation": "Slider",
+        "registerId": 107063,
+        "registerIndex": 1055,
+        "registerName": "REG_SER_HOT_WATER_TOPH_INTER",
+        "registerValue": 0.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-06T11:47:04.083",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": true,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 114187,
+        "groupId": 23,
+        "groupItemId": 25307,
+        "groupItemOrder": 70649,
+        "groupName": "REG_GROUP_HOT_WATER",
+        "groupOrder": 9500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 65.0,
+        "minValue": 48.0,
+        "modifier": 0,
+        "presentation": "Slider",
+        "registerId": 114187,
+        "registerIndex": 1061,
+        "registerName": "REG_HOT_WATER_STATUS_STOP",
+        "registerValue": 52.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2025-01-06T01:40:07.351",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    }
+]
+
+
+Group REG_GROUP_OPERATIONAL_OPERATION:
+[
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": false,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107030,
+        "groupId": 14,
+        "groupItemId": 25107,
+        "groupItemOrder": 70000,
+        "groupName": "REG_GROUP_OPERATIONAL_OPERATION",
+        "groupOrder": 10001,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Enumeration",
+        "registerId": 107030,
+        "registerIndex": 1363,
+        "registerName": "REG_OPERATIONMODE",
+        "registerValue": 1.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2026-12-09T17:16:26.068",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": [
+            {
+                "confirmation": "UI_OPERATION_MODE_CHANGE_WARNING",
+                "isReadonly": false,
+                "name": "REG_VALUE_OPERATION_MODE_OFF",
+                "value": 0,
+                "visible": true
+            },
+            {
+                "confirmation": "UI_OPERATION_MODE_CHANGE_WARNING",
+                "isReadonly": false,
+                "name": "REG_VALUE_OPERATION_MODE_AUTO",
+                "value": 1,
+                "visible": true
+            },
+            {
+                "confirmation": "UI_OPERATION_MODE_CHANGE_WARNING",
+                "isReadonly": false,
+                "name": "REG_VALUE_OPERATION_MODE_COMPRESSOR",
+                "value": 2,
+                "visible": true
+            },
+            {
+                "confirmation": "UI_OPERATION_MODE_CHANGE_WARNING",
+                "isReadonly": false,
+                "name": "REG_VALUE_OPERATION_MODE_AUXILIARY",
+                "value": 3,
+                "visible": true
+            },
+            {
+                "confirmation": "UI_OPERATION_MODE_CHANGE_WARNING",
+                "isReadonly": false,
+                "name": "REG_VALUE_OPERATION_MODE_HOT_WATER",
+                "value": 4,
+                "visible": true
+            }
+        ]
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": false,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 7003,
+        "groupId": 14,
+        "groupItemId": 25145,
+        "groupItemOrder": 70005,
+        "groupName": "REG_GROUP_OPERATIONAL_OPERATION",
+        "groupOrder": 10001,
+        "groupParentId": null,
+        "isComputedRegister": true,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Hidden",
+        "registerId": 7003,
+        "registerIndex": 7003,
+        "registerName": "COMP_HAS_LINK",
+        "registerValue": 0.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:38:15.4016578",
+        "trueText": null,
+        "unit": "0",
+        "valueNames": null
+    }
+]
+
+
+Group REG_GROUP_OPERATIONAL_STATUS:
+[
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107031,
+        "groupId": 2,
+        "groupItemId": 25108,
+        "groupItemOrder": 70000,
+        "groupName": "REG_GROUP_OPERATIONAL_STATUS",
+        "groupOrder": 10010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 4,
+        "presentation": "Integer",
+        "registerId": 107031,
+        "registerIndex": 2120,
+        "registerName": "REG_INTEGRAL_LSD",
+        "registerValue": 100.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T16:30:28.178",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 7002,
+        "groupId": 2,
+        "groupItemId": 25151,
+        "groupItemOrder": 70020,
+        "groupName": "REG_GROUP_OPERATIONAL_STATUS",
+        "groupOrder": 10010,
+        "groupParentId": null,
+        "isComputedRegister": true,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "StatusFlagsTextInd",
+        "registerId": 7002,
+        "registerIndex": 7002,
+        "registerName": "COMP_STATUS_ATEC",
+        "registerValue": 2.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:38:15.4837789",
+        "trueText": null,
+        "unit": "0",
+        "valueNames": [
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_COMPR",
+                "value": 1,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_RADIATORPUMP",
+                "value": 2,
+                "visible": false
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_COOLING",
+                "value": 4,
+                "visible": false
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_HOT_WATER",
+                "value": 8,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_HEATING",
+                "value": 16,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_DEFROST",
+                "value": 32,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "COMP_VALUE_POOL",
+                "value": 64,
+                "visible": false
+            }
+        ]
+    }
+]
+
+
+Group REG_GROUP_TEMPERATURES:
+[
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107006,
+        "groupId": 3,
+        "groupItemId": 25157,
+        "groupItemOrder": 70130,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 8,
+        "presentation": "Integer",
+        "registerId": 107006,
+        "registerIndex": 2023,
+        "registerName": "REG_OPER_DATA_OUTDOOR_TEMP_MA_SA",
+        "registerValue": 2.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:00:49.465",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107007,
+        "groupId": 3,
+        "groupItemId": 25160,
+        "groupItemOrder": 70135,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 8,
+        "presentation": "Integer",
+        "registerId": 107007,
+        "registerIndex": 2060,
+        "registerName": "REG_INDOOR_TEMPERATURE",
+        "registerValue": 20.0,
+        "step": 0.1,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-15T13:09:33.268",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107008,
+        "groupId": 3,
+        "groupItemId": 25163,
+        "groupItemOrder": 70140,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 12,
+        "presentation": "Integer",
+        "registerId": 107008,
+        "registerIndex": 2000,
+        "registerName": "REG_OPER_DATA_SUPPLY_MA_SA",
+        "registerValue": 26.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:35:31.26",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107009,
+        "groupId": 3,
+        "groupItemId": 25164,
+        "groupItemOrder": 70145,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 8,
+        "presentation": "Integer",
+        "registerId": 107009,
+        "registerIndex": 2121,
+        "registerName": "REG_DESIRED_SUPPLY_LINE_TEMP",
+        "registerValue": 11.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T16:35:22.798",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107010,
+        "groupId": 3,
+        "groupItemId": 25169,
+        "groupItemOrder": 70150,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 12,
+        "presentation": "Integer",
+        "registerId": 107010,
+        "registerIndex": 2001,
+        "registerName": "REG_OPER_DATA_RETURN_MA_SA",
+        "registerValue": 26.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:25:21.067",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107011,
+        "groupId": 3,
+        "groupItemId": 25170,
+        "groupItemOrder": 70155,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 8,
+        "presentation": "Integer",
+        "registerId": 107011,
+        "registerIndex": 2003,
+        "registerName": "REG_HOT_WATER_TEMPERATURE",
+        "registerValue": 54.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T16:22:11.479",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107016,
+        "groupId": 3,
+        "groupItemId": 50644,
+        "groupItemOrder": 100010,
+        "groupName": "REG_GROUP_TEMPERATURES",
+        "groupOrder": 11000,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Integer",
+        "registerId": 107016,
+        "registerIndex": 2122,
+        "registerName": "REG_DESIRED_SYS_SUPPLY_LINE_TEMP",
+        "registerValue": 11.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T16:35:22.798",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    }
+]
+
+
+Group REG_GROUP_OPERATIONAL_TIME:
+[
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107033,
+        "groupId": 10,
+        "groupItemId": 25210,
+        "groupItemOrder": 10010,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107033,
+        "registerIndex": 2160,
+        "registerName": "REG_OPER_TIME_COMPRESSOR",
+        "registerValue": 18228.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T15:41:50.993",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107036,
+        "groupId": 10,
+        "groupItemId": 25217,
+        "groupItemOrder": 10020,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107036,
+        "registerIndex": 2166,
+        "registerName": "REG_OPER_TIME_HOT_WATER",
+        "registerValue": 5717.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T16:21:24.956",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107034,
+        "groupId": 10,
+        "groupItemId": 25213,
+        "groupItemOrder": 10030,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107034,
+        "registerIndex": 2162,
+        "registerName": "REG_OPER_TIME_HEATING",
+        "registerValue": 12125.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T14:52:47.857",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107035,
+        "groupId": 10,
+        "groupItemId": 25214,
+        "groupItemOrder": 10050,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107035,
+        "registerIndex": 2163,
+        "registerName": "REG_OPER_TIME_COOLING",
+        "registerValue": 312.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2026-10-08T13:28:34.828",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107037,
+        "groupId": 10,
+        "groupItemId": 25218,
+        "groupItemOrder": 10070,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107037,
+        "registerIndex": 2167,
+        "registerName": "REG_OPER_TIME_IMM1",
+        "registerValue": 363.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2026-12-03T04:37:29.196",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": true,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107038,
+        "groupId": 10,
+        "groupItemId": 25221,
+        "groupItemOrder": 10080,
+        "groupName": "REG_GROUP_OPERATIONAL_TIME",
+        "groupOrder": 11500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 16,
+        "presentation": "Integer",
+        "registerId": 107038,
+        "registerIndex": 2168,
+        "registerName": "REG_OPER_TIME_IMM2",
+        "registerValue": 235.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2026-12-03T04:12:16.234",
+        "trueText": null,
+        "unit": "Hour",
+        "valueNames": null
+    }
+]
+
+
+Group REG_GROUP_POOL:
+[]
+
+
+Group REG_GROUP_HEATING_CURVE:
+[
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107020,
+        "groupId": 19,
+        "groupItemId": 25193,
+        "groupItemOrder": 70200,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Integer",
+        "registerId": 107020,
+        "registerIndex": 2123,
+        "registerName": "REG_DESIRED_DISTR_CIR1",
+        "registerValue": 23.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:00:59.919",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107022,
+        "groupId": 19,
+        "groupItemId": 25197,
+        "groupItemOrder": 70210,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": true,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Integer",
+        "registerId": 107022,
+        "registerIndex": 2124,
+        "registerName": "REG_DESIRED_DISTR_CIR2",
+        "registerValue": 23.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2027-01-01T17:00:59.919",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107045,
+        "groupId": 19,
+        "groupItemId": 25237,
+        "groupItemOrder": 70450,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 56.0,
+        "minValue": 22.0,
+        "modifier": 1,
+        "presentation": "Slider",
+        "registerId": 107045,
+        "registerIndex": 1000,
+        "registerName": "REG_HEATING_HEAT_CURVE",
+        "registerValue": 27.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-06T11:47:03.723",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107046,
+        "groupId": 19,
+        "groupItemId": 25238,
+        "groupItemOrder": 70460,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 50.0,
+        "minValue": 10.0,
+        "modifier": 1,
+        "presentation": "Slider",
+        "registerId": 107046,
+        "registerIndex": 1001,
+        "registerName": "REG_HEATING_HEAT_CURVE_MIN",
+        "registerValue": 10.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-06T11:47:03.723",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107047,
+        "groupId": 19,
+        "groupItemId": 25241,
+        "groupItemOrder": 70470,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 85.0,
+        "minValue": 40.0,
+        "modifier": 1,
+        "presentation": "Slider",
+        "registerId": 107047,
+        "registerIndex": 1002,
+        "registerName": "REG_HEATING_HEAT_CURVE_MAX",
+        "registerValue": 45.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-06T11:47:03.723",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    },
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107051,
+        "groupId": 19,
+        "groupItemId": 25251,
+        "groupItemOrder": 70510,
+        "groupName": "REG_GROUP_HEATING_CURVE",
+        "groupOrder": 12010,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": 40.0,
+        "minValue": 0.0,
+        "modifier": 0,
+        "presentation": "Slider",
+        "registerId": 107051,
+        "registerIndex": 1006,
+        "registerName": "REG_HEATING_HEAT_STOP",
+        "registerValue": 16.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2024-03-06T11:47:03.723",
+        "trueText": null,
+        "unit": "DegreeCelsius",
+        "valueNames": null
+    }
+]
+
+
+Group REG_GROUP_HEAT_PUMP:
+[]
+
+
+Group REG_GROUP_IMMERSION_HEATER:
+[]
+
+
+Group REG_GROUP_OPERATIONAL_DIAGNOSTICS:
+[]
+
+
+Group REG_GROUP_SOFTWARE_VERSIONS:
+[]
+
+
+Group REG_GROUP_COOLING:
+[
+    {
+        "canBeShownInGraph": false,
+        "canBeShownInHistory": true,
+        "collapsible": false,
+        "disabledByLink": false,
+        "falseText": null,
+        "graphRegisterIndex": 107044,
+        "groupId": 6,
+        "groupItemId": 25272,
+        "groupItemOrder": 70539,
+        "groupName": "REG_GROUP_COOLING",
+        "groupOrder": 18500,
+        "groupParentId": null,
+        "isComputedRegister": false,
+        "isInvisible": false,
+        "isReadOnly": false,
+        "maxValue": null,
+        "minValue": null,
+        "modifier": 0,
+        "presentation": "Enumeration",
+        "registerId": 107044,
+        "registerIndex": 1090,
+        "registerName": "REG_ACTIVATE_COOLING",
+        "registerValue": 0.0,
+        "step": 1.0,
+        "stringRegisterValue": null,
+        "timeStamp": "2026-12-05T23:13:38.024",
+        "trueText": null,
+        "unit": "NotSpecified",
+        "valueNames": [
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "REG_VALUE_STATUS_OFF",
+                "value": 0,
+                "visible": true
+            },
+            {
+                "confirmation": null,
+                "isReadonly": false,
+                "name": "REG_VALUE_STATUS_ON",
+                "value": 1,
+                "visible": true
+            }
+        ]
+    }
+]
+
+
+Group REG_GROUP_IMMERSION_HEATER_AUX:
+[]
+
+
+Group REG_GROUP_CALIBRATION:
+[]
+
+
+Group SPF:
+[]
+
+
+Group REG_GROUP_BUFFER_TANK:
+[]
+
+
+Group REG_GROUP_DEFROSTING:
+[]
+
+
+Group REG_GROUP_TEMPERATURES_SLAVE:
+[]
+
+
+Group REG_GROUP_CALENDAR:
+[]
+
+
+########## DEBUG END ##########

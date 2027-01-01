@@ -30,6 +30,42 @@ from .setup import THERMIA_TEST_URL, __mock_auth_requests, __mock_data_requests
             "cooling_supply_line_temperature_setpoint",
             20,
         ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_hot_water_start_temperature",
+            "hot_water_start_temperature",
+            45,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_hot_water_stop_temperature",
+            "hot_water_stop_temperature",
+            58,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_hot_water_top_up_interval",
+            "hot_water_top_up_interval",
+            14,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_heating_curve",
+            "heating_curve",
+            30,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_heat_stop",
+            "heat_stop",
+            18,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "set_cooling_switch_state",
+            "cooling_switch_state",
+            1,
+        ),
     ],
 )
 def test_failed_write_keeps_the_previous_state(

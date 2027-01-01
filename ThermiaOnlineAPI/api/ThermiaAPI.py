@@ -9,6 +9,8 @@ import hashlib
 from typing import Any, Dict, Optional
 
 from ThermiaOnlineAPI.const import (
+    REG_GROUP_COOLING,
+    REG_GROUP_HEATING_CURVE,
     REG_GROUP_HOT_WATER,
     REG_GROUP_OPERATIONAL_OPERATION,
     REG_GROUP_OPERATIONAL_STATUS,
@@ -411,8 +413,11 @@ class ThermiaAPI:
             "available": available_modes,
         }
 
-    def get_group_hot_water(self, device: ThermiaHeatPump) -> Dict[str, Any]:
-        register_data: list = self.__get_register_group(device.id, REG_GROUP_HOT_WATER)
+    def get_group_hot_water(
+        self, device: ThermiaHeatPump, register_data: Optional[list] = None
+    ) -> Dict[str, Any]:
+        if register_data is None:
+            register_data = self.__get_register_group(device.id, REG_GROUP_HOT_WATER)
 
         hot_water_switch_data = (
             self.__get_switch_register_index_and_value_from_group_by_register_name(
@@ -442,6 +447,12 @@ class ThermiaAPI:
             "hot_water_boost_switch": hot_water_boost_switch_data["registerValue"],
             "hot_water_mode": self.__get_hot_water_mode_from_group(register_data),
         }
+
+    def get_group_heating_curve(self, device_id: str):
+        return self.__get_register_group(device_id, REG_GROUP_HEATING_CURVE)
+
+    def get_group_cooling(self, device_id: str):
+        return self.__get_register_group(device_id, REG_GROUP_COOLING)
 
     def get_group_pool(self, device_id: str):
         return self.__get_register_group(device_id, REG_GROUP_POOL)

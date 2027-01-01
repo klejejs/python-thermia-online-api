@@ -266,6 +266,7 @@ def test_atec_dhp_aq(requests_mock):
     )
 
     assert heat_pump.return_line_temperature == 29.0
+    assert heat_pump.cooling_operational_time == 17.0
 
 
 @pytest.mark.parametrize(
