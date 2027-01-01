@@ -38,6 +38,16 @@ def mock_heat_pump_requests(requests_mock, device_id, data):
         requests_mock.get(
             f"{registers_url}/Groups/{group}", json=data["groups"].get(group, [])
         )
+    for optional_group in (
+        "REG_GROUP_HEATING_CURVE",
+        "REG_GROUP_COOLING",
+        "REG_GROUP_PASSIVE_COOLING",
+    ):
+        if optional_group in data["groups"]:
+            requests_mock.get(
+                f"{registers_url}/Groups/{optional_group}",
+                json=data["groups"][optional_group],
+            )
 
     return requests_mock.post(f"{registers_url}/Registers")
 

@@ -39,6 +39,42 @@ URL = f"{THERMIA_TEST_URL}/api/v1/Registers/Installations/test-id"
             20,
         ),
         ("ncp_1029.txt", "REG_GROUP_POOL", "set_pool_temperature", 28),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_HOT_WATER",
+            "set_hot_water_start_temperature",
+            45,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_HOT_WATER",
+            "set_hot_water_stop_temperature",
+            58,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_HOT_WATER",
+            "set_hot_water_top_up_interval",
+            14,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_HEATING_CURVE",
+            "set_heating_curve",
+            30,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_HEATING_CURVE",
+            "set_heat_stop",
+            18,
+        ),
+        (
+            "ATEC_DHP_AQ_hot_water.txt",
+            "REG_GROUP_COOLING",
+            "set_cooling_switch_state",
+            1,
+        ),
     ],
 )
 def test_failed_lookup_raises(

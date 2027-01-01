@@ -67,6 +67,7 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | Operational Times | |
 | `compressor_operational_time` | Compressor operational time in hours |
 | `heating_operation_time` | Heating operational time in hours |
+| `cooling_operational_time` | Cooling operational time in hours |
 | `hot_water_operational_time` | Hot water operational time in hours |
 | `auxiliary_heater_1_operational_time` | Auxiliary heater 1 operational time in hours |
 | `auxiliary_heater_2_operational_time` | Auxiliary heater 2 operational time in hours |
@@ -87,6 +88,47 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `hot_water_boost_switch_state` | Int value indicating the Heat Pump hot water boost switch state (0 or 1) or None if not available |
 | `hot_water_mode` | Current hot water mode of the Heat Pump or None if not available |
 | `available_hot_water_modes` | List of available hot water modes for the Heat Pump |
+| `hot_water_start_temperature` | Hot water start temperature in Celsius, or None if not available |
+| `hot_water_start_min_temperature_value` | Minimum hot water start temperature that can be set, or None if not available |
+| `hot_water_start_max_temperature_value` | Maximum hot water start temperature that can be set, or None if not available |
+| `hot_water_start_temperature_step` | Step value for the hot water start temperature, or None if not available |
+| `is_hot_water_start_temperature_read_only` | Boolean value indicating if the hot water start temperature is read-only, or None if not available |
+| `hot_water_stop_temperature` | Hot water stop temperature in Celsius, or None if not available |
+| `hot_water_stop_min_temperature_value` | Minimum hot water stop temperature that can be set, or None if not available |
+| `hot_water_stop_max_temperature_value` | Maximum hot water stop temperature that can be set, or None if not available |
+| `hot_water_stop_temperature_step` | Step value for the hot water stop temperature, or None if not available |
+| `is_hot_water_stop_temperature_read_only` | Boolean value indicating if the hot water stop temperature is read-only, or None if not available |
+| `hot_water_top_up_interval` | Hot water periodic top-up / anti-legionella interval in days (0 = off), or None if not available |
+| `hot_water_top_up_interval_min_value` | Minimum hot water top-up interval in days, or None if not available |
+| `hot_water_top_up_interval_max_value` | Maximum hot water top-up interval in days, or None if not available |
+| `hot_water_top_up_interval_step` | Step value for the hot water top-up interval, or None if not available |
+| `is_hot_water_top_up_interval_read_only` | Boolean value indicating if the hot water top-up interval is read-only, or None if not available |
+| --- | --- |
+| Heating curve data | |
+| `heating_curve` | Heating curve slope/value in Celsius, or None if not available |
+| `heating_curve_min_value` | Minimum heating curve value that can be set, or None if not available |
+| `heating_curve_max_value` | Maximum heating curve value that can be set, or None if not available |
+| `heating_curve_step` | Step value for the heating curve, or None if not available |
+| `is_heating_curve_read_only` | Boolean value indicating if the heating curve is read-only, or None if not available |
+| `heating_curve_min` | Heating curve minimum supply temperature in Celsius, or None if not available |
+| `heating_curve_min_min_value` | Minimum value for heating curve min, or None if not available |
+| `heating_curve_min_max_value` | Maximum value for heating curve min, or None if not available |
+| `heating_curve_min_step` | Step value for heating curve min, or None if not available |
+| `is_heating_curve_min_read_only` | Boolean value indicating if heating curve min is read-only, or None if not available |
+| `heating_curve_max` | Heating curve maximum supply temperature in Celsius, or None if not available |
+| `heating_curve_max_min_value` | Minimum value for heating curve max, or None if not available |
+| `heating_curve_max_max_value` | Maximum value for heating curve max, or None if not available |
+| `heating_curve_max_step` | Step value for heating curve max, or None if not available |
+| `is_heating_curve_max_read_only` | Boolean value indicating if heating curve max is read-only, or None if not available |
+| `heat_stop` | Outdoor heat stop temperature in Celsius, or None if not available |
+| `heat_stop_min_value` | Minimum heat stop temperature that can be set, or None if not available |
+| `heat_stop_max_value` | Maximum heat stop temperature that can be set, or None if not available |
+| `heat_stop_step` | Step value for heat stop temperature, or None if not available |
+| `is_heat_stop_read_only` | Boolean value indicating if heat stop temperature is read-only, or None if not available |
+| --- | --- |
+| Cooling data | |
+| `cooling_switch_state` | Int value indicating the Heat Pump cooling switch state (0 or 1) or None if not available |
+| `is_cooling_switch_read_only` | Boolean value indicating if the cooling switch is read-only, or None if not available |
 | --- | --- |
 | Pool data | |
 | `pool_temperature` | Measured pool temperature in Celsius |
@@ -123,6 +165,14 @@ To execute the example file, first run `pip install -r requirements.txt` to inst
 | `set_pool_temperature()` | Set the target pool temperature in Celsius for the Heat Pump |
 | `set_passive_cooling_switch_state()` | Set the passive cooling switch state to 0 (off) or 1 (on) for the Heat Pump |
 | `set_cooling_supply_line_temperature()` | Set the target cooling supply line temperature in Celsius for the Heat Pump |
+| `set_hot_water_start_temperature()` | Set the hot water start temperature in Celsius for the Heat Pump |
+| `set_hot_water_stop_temperature()` | Set the hot water stop temperature in Celsius for the Heat Pump |
+| `set_hot_water_top_up_interval()` | Set the hot water top-up interval in days for the Heat Pump |
+| `set_heating_curve()` | Set the heating curve value in Celsius for the Heat Pump |
+| `set_heating_curve_min()` | Set the heating curve minimum supply temperature in Celsius for the Heat Pump |
+| `set_heating_curve_max()` | Set the heating curve maximum supply temperature in Celsius for the Heat Pump |
+| `set_heat_stop()` | Set the outdoor heat stop temperature in Celsius for the Heat Pump |
+| `set_cooling_switch_state()` | Set the cooling switch state to 0 (off) or 1 (on) for the Heat Pump |
 | --- | --- |
 | Fetch historical data | |
 | `get_historical_data_for_register()` | Fetch historical data by using register name from `historical_data_registers` together with start_time and end_time of the data in Python datatime format. Returns list of dictionaries which contains data in format `{ "time": datetime, "value": int }` |
